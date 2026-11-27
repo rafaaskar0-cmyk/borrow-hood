@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="liquid">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BorrowHood — Cloud Real-Time</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans', sans-serif; min-height: 100vh; transition: background 0.3s, font-size 0.2s; }
+    html.elderly-mode { font-size: 18px; }
+    html[data-theme="liquid"] body {
+      color: #0F172A; background-color: #EDF6F3;
+      background-image: radial-gradient(circle at 12% 8%, rgba(16,185,129,0.20) 0%, transparent 45%),
+        radial-gradient(circle at 88% 14%, rgba(56,189,248,0.16) 0%, transparent 44%),
+        linear-gradient(180deg, #E8F5F0 0%, #F2F7F5 52%, #F6F5F0 100%);
+      background-attachment: fixed;
+    }
+    html[data-theme="liquid"] .surface-card { background: linear-gradient(145deg, rgba(255,255,255,0.76), rgba(255,255,255,0.5)); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); border: 1px solid rgba(255,255,255,0.82); box-shadow: 0 10px 28px -12px rgba(15,23,42,0.08); }
+    html[data-theme="liquid"] .surface-strong { background: rgba(255,255,255,0.92); backdrop-filter: blur(28px); border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 20px 50px -14px rgba(15,23,42,0.16); }
+    html[data-theme="liquid"] .surface-hero { background: linear-gradient(135deg, rgba(6,78,59,0.92), rgba(15,23,42,0.88)); border: 1px solid rgba(255,255,255,0.24); box-shadow: 0 22px 44px -16px rgba(6,78,59,0.34); }
+    html[data-theme="liquid"] .surface-pill { background: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.88); }
+
+    html[data-theme="warm"] body { color: #1C1917; background: #FAF8F5; }
+    html[data-theme="warm"] .surface-card, html[data-theme="warm"] .surface-strong { background: #FFF; border: 1px solid #EAE5DC; }
+    html[data-theme="warm"] .surface-hero { background: linear-gradient(135deg, #14532D, #166534); }
+    html[data-theme="warm"] .surface-pill { background: #FFFDF9; border: 1px solid #E7E0D4; }
+
+    html[data-theme="bento"] body { color: #0F172A; background: #F8FAFC; }
+    html[data-theme="bento"] .surface-card, html[data-theme="bento"] .surface-strong { background: #FFF; border: 1px solid #E2E8F0; }
+    html[data-theme="bento"] .surface-hero { background: #064E3B; }
+    html[data-theme="bento"] .surface-pill { background: #FFF; border: 1px solid #CBD5E1; }
+
+    .card-spring { transition: transform 0.25s ease; }
+    .card-spring:hover { transform: translateY(-3px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .ba-container { --pos: 50%; }
+    .ba-before-layer { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+    .ba-divider { left: var(--pos); }
+  </style>
+</head>
+<body class="antialiased">
+
+  <div id="app-shell">
+    <!-- NAVBAR -->
+    <header class="sticky top-3 z-40 px-3 sm:px-6">
+      <div class="max-w-6xl mx-auto surface-card rounded-[26px] px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+        <button onclick="openSetupModal()" class="flex items-center gap-2.5 text-left shrink-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md">
+            <i data-lucide="home" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base leading-none flex items-center gap-1.5">
+              BorrowHood
+              <span id="cloud-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800">Cek Cloud...</span>
+            </div>
+            <div class="text-[11px] font-semibold text-emerald-700 mt-0.5 max-w-[140px] sm:max-w-[190px] truncate" id="nav-community">Atur Wilayah</div>
+          </div>
+        </button>
+
+        <nav class="hidden lg:flex items-center bg-slate-900/5 p-1 rounded-full border border-white/60">
+          <button onclick="switchTab('explore')" id="nav-explore" class="px-4 py-1.5 rounded-full text-sm font-semibold">Jelajah</button>
+          <button onclick="switchTab('wanted')" id="nav-wanted" class="px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-1.5">
+            Dicari <span id="badge-wanted" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-900 font-extrabold">0</span>
+          </button>
+          <button onclick="switchTab('activity')" id="nav-activity" class="px-4 py-1.5 rounded-full text-sm font-semibold flex items-center gap-1.5">
+            Aktivitas & Pass <span id="badge-activity" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white font-extrabold">0</span>
+          </button>
+        </nav>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="syncFromCloud(true)" title="Segarkan Data Cloud" class="surface-pill p-2 rounded-full text-slate-700"><i data-lucide="refresh-cw" class="w-4 h-4"></i></button>
+          <button onclick="openSetupModal()" title="Atur Wilayah & Titik Temu" class="surface-pill p-2 rounded-full text-emerald-700"><i data-lucide="map-pinned" class="w-4 h-4"></i></button>
+          <button onclick="openThemeModal()" title="Ganti Tema" class="surface-pill p-2 rounded-full text-emerald-700"><i data-lucide="palette" class="w-4 h-4"></i></button>
+          <button onclick="toggleKioskMode(true)" title="Mode Pos / Titik Drop" class="surface-pill px-2.5 py-2 rounded-full text-xs font-bold text-slate-700 flex items-center gap-1">
+            <i data-lucide="shield" class="w-4 h-4 text-sky-700"></i><span class="hidden md:inline">Pos</span>
+          </button>
+          <button onclick="toggleElderlyMode()" title="Mode Teks Besar" class="surface-pill p-2 rounded-full text-slate-700"><i data-lucide="type" class="w-4 h-4"></i></button>
+          <button onclick="openAddItemModal()" class="px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-1">
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline">Titip</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 pb-28 lg:pb-12 space-y-6">
+      <!-- WARNING JIKA KUNCI SUPABASE BELUM DIISI -->
+      <div id="cloud-warning" class="hidden surface-card rounded-[24px] p-4 border-2 border-amber-400 bg-amber-50/80 text-xs sm:text-sm text-amber-950 flex items-start gap-3">
+        <i data-lucide="alert-triangle" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+        <div>
+          <strong>Database Cloud belum terhubung!</strong> Buka file <code>index.html</code> dan isi <code>SUPABASE_URL</code> serta <code>SUPABASE_KEY</code> agar data langsung sinkron antar HP secara real-time.
+        </div>
+      </div>
+
+      <!-- SETUP BANNER -->
+      <section id="setup-banner" class="surface-card rounded-[26px] p-4 sm:p-5 border-2 border-dashed border-emerald-500/50 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0"><i data-lucide="sliders" class="w-5 h-5"></i></div>
+          <div>
+            <h2 class="font-extrabold text-sm sm:text-base">Atur Wilayah & Titik Temu Komunitasmu</h2>
+            <p class="text-xs sm:text-sm text-slate-600">Semua yang kamu atur di sini akan langsung tampil di seluruh HP warga lain.</p>
+          </div>
+        </div>
+        <button onclick="openSetupModal()" class="px-4 py-2.5 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-bold shrink-0 self-start sm:self-center shadow-md">Atur Wilayah & Titik Temu</button>
+      </section>
+
+      <!-- HERO -->
+      <section class="surface-hero rounded-[32px] p-5 sm:p-8 text-white">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-xl space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-emerald-200 text-xs font-semibold">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5 text-amber-300"></i>
+              <span id="hero-pill">Wilayah belum diatur</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.15]">Barang Salah Beli Jadi Berkah untuk Tetangga.</h1>
+            <p class="text-emerald-100/90 text-sm sm:text-base">Pinjam barang antar tetangga tanpa tarif sewa komersial. Sinkron real-time antar HP dengan alamat privat & titik temu kustom.</p>
+            <div class="flex flex-wrap gap-2.5 pt-1">
+              <button onclick="openShareRTModal()" class="px-4 py-2.5 rounded-full bg-white text-slate-900 text-xs sm:text-sm font-bold flex items-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i> Bagikan ke Grup WA
+              </button>
+              <button onclick="openSafetyModal()" class="px-4 py-2.5 rounded-full bg-white/14 border border-white/25 text-white text-xs sm:text-sm font-semibold flex items-center gap-2">
+                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300"></i> Keamanan & Aturan
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3 lg:w-[460px] shrink-0">
+            <div class="bg-white/10 border border-white/20 rounded-3xl p-3 sm:p-4">
+              <div class="text-emerald-300 text-[11px] font-bold whitespace-nowrap">Dipinjam</div>
+              <div class="text-base sm:text-xl xl:text-2xl font-extrabold mt-1 whitespace-nowrap" id="impact-borrowed">0</div>
+              <div class="text-[11px] text-emerald-100/75">transaksi</div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-3xl p-3 sm:p-4">
+              <div class="text-amber-300 text-[11px] font-bold whitespace-nowrap">Dihemat</div>
+              <div class="text-base sm:text-xl xl:text-2xl font-extrabold mt-1 whitespace-nowrap" id="impact-saved">Rp 0</div>
+              <div class="text-[11px] text-emerald-100/75">uang warga</div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-3xl p-3 sm:p-4">
+              <div class="text-sky-300 text-[11px] font-bold whitespace-nowrap">CO₂ Hemat</div>
+              <div class="text-base sm:text-xl xl:text-2xl font-extrabold mt-1 whitespace-nowrap" id="impact-co2">0 kg</div>
+              <div class="text-[11px] text-emerald-100/75">emisi dicegah</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: JELAJAH -->
+      <section id="view-explore" class="space-y-5">
+        <div class="surface-card rounded-[26px] p-3.5 sm:p-4 space-y-3">
+          <div class="flex flex-col md:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2"></i>
+              <input id="search-input" oninput="renderItems()" placeholder="Cari barang, area, atau titik temu..." class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/80 border border-slate-200 text-sm focus:outline-none" />
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="zone-filter" onchange="renderItems()" class="flex-1 sm:flex-none px-3.5 py-2.5 rounded-full bg-white/80 border border-slate-200 text-xs sm:text-sm font-semibold">
+                <option value="all">Semua Area</option>
+              </select>
+              <button onclick="document.getElementById('meeting-panel').classList.toggle('hidden')" class="surface-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                <i data-lucide="map-pinned" class="w-4 h-4 text-emerald-600"></i> Titik Temu
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 overflow-x-auto no-scrollbar" id="category-pills"></div>
+        </div>
+
+        <div id="meeting-panel" class="hidden surface-card rounded-[26px] p-5 space-y-3">
+          <div class="flex justify-between items-center"><h3 class="font-bold text-sm">Titik Temu Resmi Komunitas</h3><button onclick="openSetupModal()" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-bold">+ Edit</button></div>
+          <div id="meeting-list-preview" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </section>
+
+      <!-- TAB 2: DICARI -->
+      <section id="view-wanted" class="hidden space-y-5">
+        <div class="surface-card rounded-[26px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="space-y-2">
+            <div class="flex gap-2">
+              <button onclick="ui.urg='all';renderWanted()" id="urg-all" class="px-3 py-1 rounded-full text-xs font-bold">Semua</button>
+              <button onclick="ui.urg='hari-ini';renderWanted()" id="urg-hari-ini" class="px-3 py-1 rounded-full text-xs font-bold">🔥 Butuh Hari Ini</button>
+              <button onclick="ui.urg='minggu-ini';renderWanted()" id="urg-minggu-ini" class="px-3 py-1 rounded-full text-xs font-bold">Minggu Ini</button>
+            </div>
+            <h2 class="text-xl font-extrabold">Papan "Dicari" (Real-Time)</h2>
+          </div>
+          <button onclick="openWantedModal()" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold self-start sm:self-center">+ Posting "Dicari"</button>
+        </div>
+        <div id="wanted-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- TAB 3: AKTIVITAS -->
+      <section id="view-activity" class="hidden space-y-4">
+        <div id="transactions-list" class="space-y-4"></div>
+      </section>
+    </main>
+
+    <!-- MOBILE TAB BAR -->
+    <nav class="lg:hidden fixed bottom-4 inset-x-4 z-40 surface-strong rounded-full px-3 py-2 flex items-center justify-around">
+      <button onclick="switchTab('explore')" id="m-nav-explore" class="flex flex-col items-center text-[11px] font-bold text-emerald-700 px-3 py-1"><i data-lucide="compass" class="w-5 h-5"></i><span>Jelajah</span></button>
+      <button onclick="switchTab('wanted')" id="m-nav-wanted" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="megaphone" class="w-5 h-5"></i><span>Dicari</span></button>
+      <button onclick="openAddItemModal()" class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg"><i data-lucide="plus" class="w-5 h-5"></i></button>
+      <button onclick="switchTab('activity')" id="m-nav-activity" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="qr-code" class="w-5 h-5"></i><span>Pass</span></button>
+    </nav>
+  </div>
+
+  <!-- KIOSK POS MODE -->
+  <section id="kiosk-shell" class="hidden min-h-screen p-4 sm:p-8 max-w-4xl mx-auto space-y-6">
+    <div class="surface-strong rounded-[28px] p-5 flex justify-between items-center gap-3">
+      <div>
+        <div class="text-xs font-extrabold text-emerald-700 uppercase">Mode Pos / Titik Drop (Sinkron Cloud)</div>
+        <h1 class="text-xl font-extrabold" id="kiosk-title">Titik Drop</h1>
+      </div>
+      <button onclick="toggleKioskMode(false)" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold">Kembali</button>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+      <button onclick="openKioskModal('TERIMA TITIPAN')" class="rounded-[30px] p-8 bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-left shadow-xl min-h-[190px] flex flex-col justify-between">
+        <i data-lucide="package-plus" class="w-10 h-10"></i><div class="text-2xl font-extrabold mt-4">Catat Terima Titipan</div>
+      </button>
+      <button onclick="openKioskModal('PENYERAHAN')" class="rounded-[30px] p-8 bg-slate-900 text-white text-left shadow-xl min-h-[190px] flex flex-col justify-between">
+        <i data-lucide="qr-code" class="w-10 h-10 text-sky-300"></i><div class="text-2xl font-extrabold mt-4">Catat Penyerahan</div>
+      </button>
+    </div>
+    <div class="surface-strong rounded-[28px] p-5 space-y-3">
+      <h3 class="font-extrabold">Log Serah Terima Live</h3>
+      <div id="kiosk-log-list" class="space-y-2"></div>
+    </div>
+  </section>
+
+  <!-- MODAL & TOAST -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-content" class="surface-strong w-full sm:max-w-xl sm:rounded-[32px] rounded-t-[32px] max-h-[92vh] overflow-y-auto"></div>
+  </div>
+  <div id="toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-full shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 max-w-md">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i><span id="toast-msg"></span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TEMPEL 2 KUNCI SUPABASE KAMU DI SINI (Dari Project Settings -> Data API & API Keys)
+    // =========================================================================
+    const SUPABASE_URL = 'https://urscqarettcjpikhhrox.supabase.co/rest/v1/';
+    const SUPABASE_KEY = 'sb_publishable_MIauvH_QMxXfer18pPZDAQ_OXLB4A8l';
+    // =========================================================================
+
+    const CATEGORIES = ['Semua', 'Dapur', 'Perkakas', 'Kamera & Hobi', 'Outdoor', 'Bayi & Anak', 'Lainnya'];
+    const isConfiguredCloud = SUPABASE_URL.startsWith('https://') && !SUPABASE_KEY.includes('TEMPEL_');
+    const db = isConfiguredCloud ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+
+    // Profil lokal per-HP (agar HP 1 & HP 2 bisa pakai nama masing-masing)
+    const localPref = JSON.parse(localStorage.getItem('bh_local_pref') || '{}');
+    const pref = {
+      theme: localPref.theme || 'liquid',
+      elderly: !!localPref.elderly,
+      userName: localPref.userName || '',
+      userPhone: localPref.userPhone || ''
+    };
+    const savePref = () => localStorage.setItem('bh_local_pref', JSON.stringify(pref));
+
+    // Cloud synced data
+    const cloud = {
+      config: { community_name: '', community_address: '', zones: [], meeting_points: [], impact_borrowed: 0, impact_saved: 0, impact_co2: 0 },
+      items: [], wanted: [], transactions: [], kioskLogs: []
+    };
+    const ui = { tab: 'explore', cat: 'Semua', urg: 'all', imgItem: '', imgBefore: '', imgAfter: '' };
+
+    const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    const waNum = p => { let d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') ? '62' + d.slice(1) : d; };
+    const rp = n => { n = Number(n) || 0; if (!n) return 'Rp 0'; return n >= 1e6 ? 'Rp ' + (n/1e6).toFixed(1).replace('.',',') + ' Jt' : 'Rp ' + n.toLocaleString('id-ID'); };
+    const fallbackSVG = c => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380"><rect width="600" height="380" fill="#ECFDF5"/><text x="300" y="195" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#065F46">${esc(c||'Barang')}</text></svg>`);
+
+    function compressPhoto(file, cb) {
+      if (!file) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          const s = img.width > 560 ? 560 / img.width : 1;
+          c.width = img.width * s; c.height = img.height * s;
+          c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+          cb(c.toDataURL('image/jpeg', 0.65));
+        };
+        img.src = e.target.result;
+      };
+      r.readAsDataURL(file);
+    }
+
+    function toast(msg) {
+      document.getElementById('toast-msg').textContent = msg;
+      const el = document.getElementById('toast');
+      el.classList.remove('hidden'); lucide.createIcons();
+      setTimeout(() => el.classList.add('hidden'), 3400);
+    }
+    function openModal(html) { document.getElementById('modal-content').innerHTML = html; document.getElementById('modal-backdrop').classList.remove('hidden'); lucide.createIcons(); }
+    function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
+    document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
+
+    // ==========================================
+    // CLOUD SYNC & REALTIME SUBSCRIPTION
+    // ==========================================
+    async function syncFromCloud(showMsg = false) {
+      const badge = document.getElementById('cloud-badge');
+      if (!db) {
+        badge.textContent = 'Belum Connect';
+        badge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-800';
+        document.getElementById('cloud-warning').classList.remove('hidden');
+        refreshUI();
+        return;
+      }
+      try {
+        const [cfg, itm, wnt, tx, ksk] = await Promise.all([
+          db.from('bh_config').select('*').eq('id', 1).maybeSingle(),
+          db.from('bh_items').select('*').order('created_at', { ascending: false }),
+          db.from('bh_wanted').select('*').order('created_at', { ascending: false }),
+          db.from('bh_transactions').select('*').order('created_at', { ascending: false }),
+          db.from('bh_kiosk_logs').select('*').order('created_at', { ascending: false })
+        ]);
+        if (cfg.error) throw cfg.error;
+        if (cfg.data) cloud.config = cfg.data;
+        cloud.items = itm.data || [];
+        cloud.wanted = wnt.data || [];
+        cloud.transactions = tx.data || [];
+        cloud.kioskLogs = ksk.data || [];
+
+        badge.textContent = '● Live';
+        badge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800';
+        refreshUI();
+        if (showMsg) toast('Data sinkron dengan server!');
+      } catch (err) {
+        badge.textContent = 'Error SQL';
+        badge.className = 'px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-rose-100 text-rose-800';
+        toast('Gagal konek: pastikan SQL sudah di-Run di Supabase.');
+        console.error(err);
+      }
+    }
+
+    function startRealtime() {
+      if (!db) return;
+      db.channel('bh-live')
+        .on('postgres_changes', { event: '*', schema: 'public' }, () => syncFromCloud(false))
+        .subscribe();
+    }
+
+    function requireCloud() {
+      if (!db) { toast('Isi SUPABASE_URL & SUPABASE_KEY dulu di index.html!'); return false; }
+      return true;
+    }
+
+    // ==========================================
+    // SETUP WILAYAH & TITIK TEMU (SAVED TO CLOUD!)
+    // ==========================================
+    let tempZones = [], tempMPs = [];
+    function openSetupModal() {
+      const c = cloud.config;
+      tempZones = [...(c.zones || [])];
+      tempMPs = [...(c.meeting_points || [])];
+      openModal(`
+        <div class="p-6 space-y-4">
+          <div class="flex justify-between items-center">
+            <div><h3 class="text-lg font-extrabold">Atur Wilayah, Alamat & Titik Temu</h3><p class="text-xs text-slate-500">Tersimpan di Cloud untuk semua perangkat.</p></div>
+            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          </div>
+          <input id="cfg-name" value="${esc(c.community_name)}" placeholder="Nama Wilayah / RT / Sekolah" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <input id="cfg-addr" value="${esc(c.community_address)}" placeholder="Alamat Umum Wilayah (opsional)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <div class="grid grid-cols-2 gap-2.5">
+            <input id="cfg-user" value="${esc(pref.userName)}" placeholder="Nama Anda (di HP ini)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+            <input id="cfg-phone" value="${esc(pref.userPhone)}" placeholder="No. WA Anda (08...)" class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          </div>
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <label class="text-xs font-bold block">Daftar Area / Blok</label>
+            <div class="flex gap-2">
+              <input id="in-z" placeholder="Contoh: Blok A / Gang 2" class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+              <button type="button" onclick="const v=document.getElementById('in-z').value.trim(); if(v&&!tempZones.includes(v))tempZones.push(v); document.getElementById('in-z').value=''; drawSetupLists();" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Tambah</button>
+            </div>
+            <div id="s-zones" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="pt-2 border-t border-slate-200 space-y-2">
+            <label class="text-xs font-bold block">Daftar Titik Temu Resmi</label>
+            <div class="grid grid-cols-2 gap-2">
+              <input id="in-mpn" placeholder="Nama titik temu" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+              <input id="in-mpo" placeholder="Jam / Catatan" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+            </div>
+            <button type="button" onclick="const n=document.getElementById('in-mpn').value.trim(); if(!n)return; tempMPs.push({name:n,note:document.getElementById('in-mpo').value.trim()}); document.getElementById('in-mpn').value=''; document.getElementById('in-mpo').value=''; drawSetupLists();" class="w-full py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">+ Tambah Titik Temu</button>
+            <div id="s-mps" class="space-y-1.5"></div>
+          </div>
+          <button onclick="saveSetupCloud()" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm shadow-md">Simpan ke Cloud</button>
+        </div>
+      `);
+      drawSetupLists();
+    }
+
+    function drawSetupLists() {
+      document.getElementById('s-zones').innerHTML = tempZones.map((z,i) => `<span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold flex items-center gap-1">${esc(z)}<button onclick="tempZones.splice(${i},1);drawSetupLists()" class="text-rose-600">&times;</button></span>`).join('') || '<span class="text-xs text-slate-400 italic">Kosong</span>';
+      document.getElementById('s-mps').innerHTML = tempMPs.map((m,i) => `<div class="px-3 py-1.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between text-xs"><span><strong>${esc(m.name)}</strong>${m.note?' • '+esc(m.note):''}</span><button onclick="tempMPs.splice(${i},1);drawSetupLists()" class="text-rose-600 font-bold">Hapus</button></div>`).join('') || '<span class="text-xs text-slate-400 italic">Kosong</span>';
+    }
+
+    async function saveSetupCloud() {
+      pref.userName = document.getElementById('cfg-user').value.trim();
+      pref.userPhone = document.getElementById('cfg-phone').value.trim();
+      savePref();
+      if (!requireCloud()) return;
+      const { error } = await db.from('bh_config').upsert({
+        id: 1,
+        community_name: document.getElementById('cfg-name').value.trim(),
+        community_address: document.getElementById('cfg-addr').value.trim(),
+        zones: tempZones,
+        meeting_points: tempMPs
+      });
+      if (error) return toast('Gagal menyimpan: ' + error.message);
+      closeModal(); await syncFromCloud(); toast('Wilayah & titik temu tersimpan di semua perangkat!');
+    }
+
+    // ==========================================
+    // TITIP BARANG (SYNCED TO CLOUD)
+    // ==========================================
+    function openAddItemModal() {
+      ui.imgItem = '';
+      const zOpts = (cloud.config.zones || []).map(z => `<option value="${esc(z)}">`).join('');
+      const mpOpts = (cloud.config.meeting_points || []).map(m => `<option value="${esc(m.name)}">${esc(m.name)}</option>`).join('');
+      openModal(`
+        <form onsubmit="submitItemCloud(event)" class="p-6 space-y-3">
+          <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">Titip Barang (Live ke Semua HP)</h3><button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
+          <label class="block border-2 border-dashed border-slate-300 rounded-2xl p-3 text-center cursor-pointer">
+            <img id="p-img" class="hidden w-full h-36 object-cover rounded-xl mb-1" />
+            <div id="p-txt" class="text-xs font-bold text-emerald-700">📷 Unggah Foto Asli Barang (Opsional)</div>
+            <input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u => { ui.imgItem=u; const p=document.getElementById('p-img'); p.src=u; p.classList.remove('hidden'); document.getElementById('p-txt').classList.add('hidden'); })" />
+          </label>
+          <input id="it-title" required placeholder="Nama barang" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <select id="it-cat" class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm">${CATEGORIES.filter(x=>x!=='Semua').map(x=>`<option>${x}</option>`).join('')}</select>
+            <input id="it-days" type="number" min="1" value="3" required class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" title="Maksimal hari pinjam" />
+          </div>
+          <input id="it-reason" required placeholder="Alasan salah beli / jarang dipakai..." class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <input id="it-dep" type="number" min="0" step="10000" value="0" placeholder="Deposit Rp (0 = Gratis)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
+            <input id="it-zone" list="dl-z" required placeholder="Area / Blok umum (misal: Blok B)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" /><datalist id="dl-z">${zOpts}</datalist>
+            <input id="it-addr" required placeholder="Alamat lengkap (tersembunyi s.d. disetujui)" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+            <select id="it-mp" onchange="document.getElementById('it-mpc').classList.toggle('hidden', this.value!=='__c__')" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm">
+              ${mpOpts}<option value="Ketemu di Alamat Pemilik">Ketemu di Alamat Pemilik</option><option value="__c__" ${(cloud.config.meeting_points||[]).length?'':'selected'}>Ketik Titik Temu Khusus...</option>
+            </select>
+            <input id="it-mpc" placeholder="Tulis titik temu khusus..." class="${(cloud.config.meeting_points||[]).length?'hidden':''} w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="it-own" required value="${esc(pref.userName)}" placeholder="Nama Pemilik" class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+            <input id="it-ph" required value="${esc(pref.userPhone)}" placeholder="No. WA (08...)" class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          </div>
+          <label class="flex items-start gap-2 text-xs text-rose-900 bg-rose-50 p-2.5 rounded-xl border border-rose-200"><input type="checkbox" required class="mt-0.5" /><span>Bukan barang terlarang (senjata/obat/ilegal/pribadi).</span></label>
+          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Posting ke Cloud</button>
+        </form>
+      `);
+    }
+
+    async function submitItemCloud(e) {
+      e.preventDefault();
+      if (!requireCloud()) return;
+      const cat = document.getElementById('it-cat').value;
+      const mpv = document.getElementById('it-mp').value;
+      const mp = mpv === '__c__' ? (document.getElementById('it-mpc').value.trim() || 'Fleksibel') : mpv;
+      const own = document.getElementById('it-own').value.trim();
+      const ph = document.getElementById('it-ph').value.trim();
+      pref.userName = own; pref.userPhone = ph; savePref();
+
+      const { error } = await db.from('bh_items').insert({
+        id: Date.now(),
+        title: document.getElementById('it-title').value.trim(),
+        category: cat,
+        reason: document.getElementById('it-reason').value.trim(),
+        deposit: parseInt(document.getElementById('it-dep').value) || 0,
+        max_days: parseInt(document.getElementById('it-days').value) || 3,
+        image: ui.imgItem || fallbackSVG(cat),
+        zone: document.getElementById('it-zone').value.trim(),
+        exact_address: document.getElementById('it-addr').value.trim(),
+        meeting_point: mp,
+        owner: own,
+        phone: waNum(ph),
+        is_available: true
+      });
+      if (error) return toast('Gagal posting: ' + error.message);
+      closeModal(); switchTab('explore'); await syncFromCloud();
+      toast('Berhasil tayang! Langsung muncul di semua HP.');
+    }
+
+    async function deleteItemCloud(id) {
+      if (!confirm('Hapus barang ini?')) return;
+      await db.from('bh_items').delete().eq('id', id);
+      closeModal(); await syncFromCloud(); toast('Barang dihapus.');
+    }
+
+    // ==========================================
+    // RENDER EXPLORE & BORROW
+    // ==========================================
+    function renderItems() {
+      const q = document.getElementById('search-input').value.toLowerCase().trim();
+      const z = document.getElementById('zone-filter').value;
+      const grid = document.getElementById('items-grid');
+      if (!cloud.items.length) {
+        grid.innerHTML = `<div class="col-span-full surface-card rounded-[28px] p-10 text-center space-y-3"><h3 class="font-extrabold text-lg">Belum Ada Barang di Cloud</h3><p class="text-sm text-slate-600">Klik <strong>Titip</strong> untuk memposting barang pertama—otomatis langsung muncul di HP lain!</p><button onclick="openAddItemModal()" class="px-5 py-2.5 rounded-full bg-emerald-600 text-white text-sm font-bold">+ Titip Barang Pertama</button></div>`;
+        return;
+      }
+      const list = cloud.items.filter(i => (!q || i.title.toLowerCase().includes(q) || i.zone.toLowerCase().includes(q) || i.meeting_point.toLowerCase().includes(q)) && (ui.cat === 'Semua' || i.category === ui.cat) && (z === 'all' || i.zone === z));
+      grid.innerHTML = list.map(i => `
+        <article onclick="openItemDetail(${i.id})" class="surface-card rounded-[26px] overflow-hidden card-spring cursor-pointer flex flex-col">
+          <div class="relative h-44 m-2.5 rounded-[18px] overflow-hidden bg-emerald-50">
+            <img src="${i.image || fallbackSVG(i.category)}" alt="" onerror="this.src=fallbackSVG('${esc(i.category)}')" class="w-full h-full object-cover" />
+            <div class="absolute top-2 left-2 right-2 flex justify-between gap-1">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${i.deposit===0?'bg-emerald-600 text-white':'bg-white/95 text-slate-900'}">${i.deposit===0?'Gratis':'Deposit '+rp(i.deposit)}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${i.is_available?'bg-emerald-50 text-emerald-800':'bg-amber-100 text-amber-900'}">${i.is_available?'● Tersedia':'Dipinjam'}</span>
+            </div>
+            <div class="absolute bottom-2 left-2 px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold">${esc(i.zone)}</div>
+          </div>
+          <div class="px-4 pb-4 pt-1 flex-1 flex flex-col justify-between gap-2">
+            <div>
+              <div class="flex justify-between text-xs text-slate-500"><span class="font-bold text-emerald-700">${esc(i.category)}</span><span>Maks ${i.max_days} hari</span></div>
+              <h3 class="font-extrabold text-base mt-0.5 line-clamp-2">${esc(i.title)}</h3>
+              <p class="text-xs text-slate-600 mt-1.5 bg-slate-50 rounded-xl p-2 line-clamp-2">${esc(i.reason)}</p>
+            </div>
+            <div class="pt-2 border-t border-slate-200/60 flex justify-between items-center text-xs">
+              <div class="truncate"><strong>${esc(i.owner)}</strong><div class="text-[11px] text-slate-500 truncate">Titik temu: ${esc(i.meeting_point)}</div></div>
+              <span class="text-emerald-700 font-bold shrink-0">Pinjam →</span>
+            </div>
+          </div>
+        </article>`).join('') || '<div class="col-span-full text-center text-sm text-slate-500 p-8">Tidak ada barang cocok.</div>';
+    }
+
+    function openItemDetail(id) {
+      const i = cloud.items.find(x => x.id === id);
+      if (!i) return;
+      const today = new Date().toISOString().split('T')[0];
+      const end = new Date(); end.setDate(end.getDate() + (i.max_days || 3));
+      const mps = [...new Set([i.meeting_point, ...(cloud.config.meeting_points||[]).map(m=>m.name), 'Ketemu di Alamat Pemilik'].filter(Boolean))];
+      openModal(`
+        <div class="relative p-3 pb-0">
+          <img src="${i.image || fallbackSVG(i.category)}" class="w-full h-48 object-cover rounded-[22px]" />
+          <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
+          <button onclick="deleteItemCloud(${i.id})" class="absolute top-5 left-5 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">Hapus</button>
+        </div>
+        <div class="p-5 space-y-3.5">
+          <h2 class="text-xl font-extrabold">${esc(i.title)}</h2>
+          <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-2xl">"${esc(i.reason)}"</p>
+          <div class="text-xs bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-emerald-950">
+            Area: <strong>${esc(i.zone)}</strong> • Alamat lengkap terbuka otomatis setelah pemilik menyetujui permintaan.
+          </div>
+          <form onsubmit="submitBorrowCloud(event, ${i.id})" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="bs" value="${today}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+              <input type="date" id="be" value="${end.toISOString().split('T')[0]}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+            </div>
+            <select id="bmp" onchange="document.getElementById('bmpc').classList.toggle('hidden', this.value!=='__c__')" class="w-full px-3 py-2.5 rounded-xl bg-white border border-slate-200 text-sm">
+              ${mps.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}<option value="__c__">Usulkan Titik Temu Sendiri...</option>
+            </select>
+            <input id="bmpc" placeholder="Tulis titik temu & jam usulanmu..." class="hidden w-full px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm" />
+            <div class="flex gap-2">
+              ${i.phone ? `<a href="https://wa.me/${i.phone}?text=${encodeURIComponent('Halo '+i.owner+', saya mau pinjam '+i.title+' di BorrowHood.')}" target="_blank" class="px-4 py-3 rounded-full bg-slate-100 text-sm font-bold">WA</a>` : ''}
+              <button type="submit" class="flex-1 py-3 rounded-full bg-emerald-600 text-white text-sm font-bold">Ajukan Pinjam</button>
+            </div>
+          </form>
+        </div>
+      `);
+    }
+
+    async function submitBorrowCloud(e, itemId) {
+      e.preventDefault();
+      if (!requireCloud()) return;
+      const i = cloud.items.find(x => x.id === itemId);
+      const mp = document.getElementById('bmp').value === '__c__' ? (document.getElementById('bmpc').value.trim() || i.meeting_point) : document.getElementById('bmp').value;
+      const { error } = await db.from('bh_transactions').insert({
+        id: Date.now(), item_id: i.id, item_title: i.title, item_image: i.image, category: i.category,
+        owner: i.owner, phone: i.phone, zone: i.zone, exact_address: i.exact_address, meeting_point: mp,
+        pass_code: 'BH-' + Math.floor(1000 + Math.random()*9000), deposit: i.deposit,
+        start_date: document.getElementById('bs').value, end_date: document.getElementById('be').value,
+        status: 'Permintaan', before_photo: i.image, after_photo: i.image, badges_given: []
+      });
+      if (error) return toast('Error: ' + error.message);
+      closeModal(); switchTab('activity'); await syncFromCloud();
+      toast('Permintaan terkirim! Pemilik bisa langsung melihatnya di HP lain.');
+    }
+
+    // ==========================================
+    // AKTIVITAS, PASS & REAL PHOTO SLIDER (CLOUD)
+    // ==========================================
+    function renderTransactions() {
+      const box = document.getElementById('transactions-list');
+      if (!cloud.transactions.length) { box.innerHTML = '<div class="surface-card rounded-[28px] p-10 text-center text-sm text-slate-500">Belum ada aktivitas peminjaman.</div>'; return; }
+      const steps = ['Permintaan', 'Disetujui', 'Diambil', 'Dikembalikan'];
+      box.innerHTML = cloud.transactions.map(tx => {
+        const idx = steps.indexOf(tx.status);
+        return `
+          <div class="surface-card rounded-[26px] p-5 space-y-3.5">
+            <div class="flex flex-wrap justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">${tx.status}</span>
+                <span class="text-xs text-slate-500 ml-2">${tx.start_date} → ${tx.end_date}</span>
+                <h3 class="font-extrabold text-lg mt-1">${esc(tx.item_title)}</h3>
+                <p class="text-xs text-slate-600">Pemilik: <strong>${esc(tx.owner)}</strong> • Titik Temu: <strong>${esc(tx.meeting_point)}</strong></p>
+              </div>
+              ${tx.phone ? `<a href="https://wa.me/${tx.phone}?text=${encodeURIComponent('Pengingat H-1 BorrowHood: masa pinjam '+tx.item_title+' berakhir '+tx.end_date)}" target="_blank" class="surface-pill px-3 py-1.5 rounded-full text-xs font-bold self-start">Pengingat WA H-1</a>` : ''}
+            </div>
+            <div class="grid grid-cols-4 gap-2">${steps.map((s,i)=>`<div><div class="h-1.5 rounded-full ${i<=idx?'bg-emerald-600':'bg-slate-200'}"></div><div class="text-[10px] font-bold mt-1 ${i<=idx?'text-emerald-800':'text-slate-400'}">${i+1}. ${s}</div></div>`).join('')}</div>
+            ${idx >= 1 ? `<div class="surface-hero rounded-2xl p-3.5 text-white flex justify-between items-center gap-3 text-xs"><div><div class="text-emerald-300 font-bold">PASS ${tx.pass_code}</div><div>Alamat Terbuka: <strong>${esc(tx.exact_address)}</strong></div><div class="text-amber-200">Titik Temu: ${esc(tx.meeting_point)}</div></div><i data-lucide="qr-code" class="w-10 h-10 bg-white text-slate-900 p-1 rounded-xl shrink-0"></i></div>` : `<div class="bg-slate-50 rounded-xl p-2.5 text-xs text-slate-500">🔒 Alamat di ${esc(tx.zone)} tersembunyi s.d. disetujui pemilik.</div>`}
+            <div class="flex flex-wrap justify-between items-center gap-2 pt-2 border-t border-slate-200/60">
+              ${tx.status==='Permintaan' ? `<button onclick="updateTxStatus(${tx.id},'Disetujui')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold">Setujui & Buka Alamat/QR Pass ✓</button>` : ''}
+              ${tx.status==='Disetujui' ? `<button onclick="openBeforeModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Ambil & Foto Kondisi Awal</button>` : ''}
+              ${tx.status==='Diambil' ? `<button onclick="openReturnModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Kembalikan & Before–After Slider</button>` : ''}
+              ${tx.status==='Dikembalikan' ? `<span class="text-xs font-bold text-emerald-800">✓ Selesai dikembalikan • Deposit ${rp(tx.deposit)} kembali 100%</span>` : ''}
+            </div>
+          </div>`;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function updateTxStatus(id, status) {
+      await db.from('bh_transactions').update({ status }).eq('id', id);
+      await syncFromCloud(); toast('Status diubah ke: ' + status);
+    }
+
+    function openBeforeModal(id) {
+      const tx = cloud.transactions.find(x => x.id === id);
+      ui.imgBefore = tx.before_photo;
+      openModal(`<div class="p-6 space-y-4"><h3 class="text-lg font-extrabold">Foto Kondisi Awal</h3><label class="block border-2 border-dashed border-slate-300 rounded-2xl p-3 text-center cursor-pointer"><img id="pb" src="${tx.before_photo}" class="w-full h-44 object-cover rounded-xl mb-2" /><span class="text-xs font-bold text-emerald-700">Unggah Foto Kondisi Awal</span><input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgBefore=u;document.getElementById('pb').src=u;})" /></label><button onclick="confirmPickupCloud(${id})" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Konfirmasi Diambil</button></div>`);
+    }
+
+    async function confirmPickupCloud(id) {
+      const tx = cloud.transactions.find(x => x.id === id);
+      await db.from('bh_transactions').update({ status: 'Diambil', before_photo: ui.imgBefore }).eq('id', id);
+      if (tx.item_id) await db.from('bh_items').update({ is_available: false }).eq('id', tx.item_id);
+      closeModal(); await syncFromCloud(); toast('Barang diambil & foto awal tersimpan di Cloud!');
+    }
+
+    function openReturnModal(id) {
+      const tx = cloud.transactions.find(x => x.id === id);
+      ui.imgAfter = tx.after_photo || tx.before_photo;
+      openModal(`
+        <form onsubmit="confirmReturnCloud(event, ${id})" class="p-6 space-y-4">
+          <h3 class="text-lg font-extrabold">Pengembalian & Before–After Slider</h3>
+          <label class="block text-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer">
+            📷 Unggah Foto Kondisi Akhir Asli
+            <input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgAfter=u;document.getElementById('ba-a').src=u;})" />
+          </label>
+          <div class="ba-container relative h-52 rounded-2xl overflow-hidden border select-none bg-slate-900" id="ba-box" style="--pos:50%;">
+            <img id="ba-a" src="${ui.imgAfter}" class="absolute inset-0 w-full h-full object-cover" />
+            <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">SESUDAH</span>
+            <div class="ba-before-layer absolute inset-0 w-full h-full">
+              <img src="${tx.before_photo}" class="absolute inset-0 w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-bold">SEBELUM</span>
+            </div>
+            <div class="ba-divider absolute inset-y-0 w-0.5 bg-white z-10 pointer-events-none"><div class="w-8 h-8 rounded-full bg-white border-2 border-emerald-500 absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">↔</div></div>
+            <input type="range" min="0" max="100" value="50" oninput="document.getElementById('ba-box').style.setProperty('--pos',this.value+'%')" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Selesaikan Pengembalian</button>
+        </form>
+      `);
+    }
+
+    async function confirmReturnCloud(e, id) {
+      e.preventDefault();
+      const tx = cloud.transactions.find(x => x.id === id);
+      await db.from('bh_transactions').update({ status: 'Dikembalikan', after_photo: ui.imgAfter }).eq('id', id);
+      if (tx.item_id) await db.from('bh_items').update({ is_available: true }).eq('id', tx.item_id);
+      await db.from('bh_config').update({
+        impact_borrowed: (cloud.config.impact_borrowed || 0) + 1,
+        impact_saved: (cloud.config.impact_saved || 0) + 200000,
+        impact_co2: (cloud.config.impact_co2 || 0) + 3
+      }).eq('id', 1);
+      closeModal(); await syncFromCloud(); toast('Selesai! Dashboard dampak bertambah di semua HP.');
+    }
+
+    // ==========================================
+    // DICARI & KIOSK POS (CLOUD)
+    // ==========================================
+    function renderWanted() {
+      ['all','hari-ini','minggu-ini'].forEach(u => { const e = document.getElementById('urg-'+u); if(e) e.className = `px-3 py-1 rounded-full text-xs font-bold ${ui.urg===u?'bg-slate-900 text-white':'surface-pill text-slate-700'}`; });
+      const list = cloud.wanted.filter(w => ui.urg === 'all' || w.urgency === ui.urg);
+      document.getElementById('wanted-list').innerHTML = list.length ? list.map(w => `
+        <div class="surface-card rounded-[26px] p-5 flex flex-col justify-between gap-3">
+          <div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${w.urgency==='hari-ini'?'bg-rose-100 text-rose-800':'bg-amber-100 text-amber-900'}">${w.urgency==='hari-ini'?'🔥 Butuh Hari Ini':'Minggu Ini'} • ${esc(w.needed_when)}</span>
+            <h3 class="font-extrabold text-lg mt-2">${esc(w.item)}</h3>
+            <p class="text-sm text-slate-600 mt-1">"${esc(w.reason)}"</p>
+            <p class="text-xs text-emerald-800 font-bold mt-2">Titik temu: ${esc(w.meeting_point)}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-200/60 flex justify-between items-center text-xs">
+            <strong>${esc(w.requester)}</strong>
+            <a href="https://wa.me/${w.phone}?text=${encodeURIComponent('Halo '+w.requester+', saya punya '+w.item+' yang dicari di BorrowHood!')}" target="_blank" class="px-3.5 py-2 rounded-full bg-emerald-600 text-white font-bold">Tawarkan via WA</a>
+          </div>
+        </div>`).join('') : '<div class="col-span-full surface-card rounded-[26px] p-8 text-center text-sm text-slate-500">Belum ada permintaan di Papan Dicari.</div>';
+    }
+
+    function openWantedModal() {
+      openModal(`
+        <form onsubmit="submitWantedCloud(event)" class="p-6 space-y-3">
+          <h3 class="text-lg font-extrabold">Posting "Dicari" ke Cloud</h3>
+          <input id="wi" required placeholder="Barang yang dicari" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+          <select id="wu" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm font-semibold"><option value="hari-ini">🔥 Butuh Hari Ini</option><option value="minggu-ini">Minggu Ini</option></select>
+          <input id="ww" required placeholder="Kapan & lama pinjam" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+          <input id="wr" required placeholder="Keperluan singkat" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+          <input id="wm" required placeholder="Titik temu yang kamu inginkan" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="wn" required value="${esc(pref.userName)}" placeholder="Nama Anda" class="px-3 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="wp" required value="${esc(pref.userPhone)}" placeholder="No. WA" class="px-3 py-2.5 rounded-2xl bg-white border text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-slate-900 text-white font-bold text-sm">Publikasikan</button>
+        </form>
+      `);
+    }
+
+    async function submitWantedCloud(e) {
+      e.preventDefault();
+      if (!requireCloud()) return;
+      const { error } = await db.from('bh_wanted').insert({
+        id: Date.now(), item: document.getElementById('wi').value.trim(), urgency: document.getElementById('wu').value,
+        needed_when: document.getElementById('ww').value.trim(), reason: document.getElementById('wr').value.trim(),
+        meeting_point: document.getElementById('wm').value.trim(), requester: document.getElementById('wn').value.trim(),
+        phone: waNum(document.getElementById('wp').value)
+      });
+      if (error) return toast('Error: ' + error.message);
+      closeModal(); switchTab('wanted'); await syncFromCloud(); toast('Permintaan tayang di semua HP!');
+    }
+
+    function toggleKioskMode(on) {
+      document.getElementById('app-shell').classList.toggle('hidden', on);
+      document.getElementById('kiosk-shell').classList.toggle('hidden', !on);
+      document.getElementById('kiosk-title').textContent = (cloud.config.meeting_points||[])[0]?.name || cloud.config.community_name || 'Titik Drop';
+      renderKioskLogs(); lucide.createIcons();
+    }
+
+    function openKioskModal(type) {
+      openModal(`<form onsubmit="submitKioskCloud(event,'${type}')" class="p-6 space-y-3"><h3 class="text-lg font-extrabold">${type}</h3><input id="kc" required placeholder="Kode Pass (misal: BH-1234)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" /><input id="ki" required placeholder="Nama barang" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" /><input id="kp" required placeholder="Nama warga & blok" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" /><button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Simpan ke Cloud</button></form>`);
+    }
+
+    async function submitKioskCloud(e, type) {
+      e.preventDefault(); if (!requireCloud()) return;
+      const d = new Date();
+      await db.from('bh_kiosk_logs').insert({
+        id: Date.now(), time_str: `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,
+        log_type: type, code: document.getElementById('kc').value.trim(), item: document.getElementById('ki').value.trim(), person: document.getElementById('kp').value.trim()
+      });
+      closeModal(); await syncFromCloud(); toast('Tercatat di Cloud!');
+    }
+
+    function renderKioskLogs() {
+      document.getElementById('kiosk-log-list').innerHTML = cloud.kioskLogs.map(l => `<div class="p-3 rounded-2xl bg-slate-50 border flex justify-between text-xs"><div><strong class="mr-2 text-emerald-700">${l.log_type}</strong>${esc(l.item)} (${esc(l.code)})</div><span>${esc(l.person)} • ${l.time_str}</span></div>`).join('') || '<div class="text-xs text-slate-400 text-center py-4">Belum ada log.</div>';
+    }
+
+    // THEME, ELDERLY, MODALS, REFRESH
+    function applyTheme(t) { pref.theme = t; savePref(); document.documentElement.setAttribute('data-theme', t); closeModal(); }
+    function openThemeModal() { openModal(`<div class="p-6 space-y-3"><h3 class="text-lg font-extrabold">Pilih Tema</h3>${[['liquid','Refined Liquid Glass'],['warm','Warm Neighborhood'],['bento','Clean Eco-Bento']].map(([id,n])=>`<button onclick="applyTheme('${id}')" class="w-full p-3.5 rounded-2xl border text-left font-bold text-sm ${pref.theme===id?'border-emerald-600 bg-emerald-50':'bg-white'}">${n}</button>`).join('')}</div>`); }
+    function toggleElderlyMode() { pref.elderly = !pref.elderly; savePref(); document.documentElement.classList.toggle('elderly-mode', pref.elderly); }
+    function openSafetyModal() { openModal(`<div class="p-6 space-y-2 text-xs"><h3 class="text-lg font-extrabold">Keamanan & Aturan</h3><p class="p-3 rounded-xl bg-emerald-50"><strong>Gratis + Deposit Aman:</strong> Bukan sewa komersial. Deposit kembali 100% jika barang utuh.</p><p class="p-3 rounded-xl bg-rose-50"><strong>Barang Terlarang:</strong> Senjata, benda berbahaya, obat-obatan, barang ilegal, dan barang pribadi.</p></div>`); }
+    function openShareRTModal() { const m = `Halo tetangga di ${cloud.config.community_name||'lingkungan kita'}! Yuk saling pinjam barang nganggur secara aman di BorrowHood: ${location.href}`; openModal(`<div class="p-6 space-y-3"><h3 class="text-lg font-extrabold">Bagikan Link ke Grup WA</h3><p class="text-xs bg-slate-50 p-3 rounded-xl border">${esc(m)}</p><a href="https://wa.me/?text=${encodeURIComponent(m)}" target="_blank" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm block text-center">Kirim ke WhatsApp</a></div>`); }
+
+    function switchTab(t) {
+      ui.tab = t;
+      ['explore','wanted','activity'].forEach(x => {
+        document.getElementById('view-'+x).classList.toggle('hidden', x !== t);
+        const nb = document.getElementById('nav-'+x); if(nb){ nb.classList.toggle('bg-white', x===t); nb.classList.toggle('shadow-sm', x===t); }
+      });
+      refreshUI();
+    }
+
+    function refreshUI() {
+      const c = cloud.config;
+      document.getElementById('setup-banner').classList.toggle('hidden', Boolean(c.community_name || (c.meeting_points||[]).length));
+      document.getElementById('nav-community').textContent = c.community_name || 'Atur Wilayah';
+      document.getElementById('hero-pill').textContent = c.community_name ? `${c.community_name}${c.community_address?' • '+c.community_address:''}` : 'Wilayah belum diatur';
+      document.getElementById('impact-borrowed').textContent = c.impact_borrowed || 0;
+      document.getElementById('impact-saved').textContent = rp(c.impact_saved || 0);
+      document.getElementById('impact-co2').textContent = `${c.impact_co2 || 0} kg`;
+      document.getElementById('badge-wanted').textContent = cloud.wanted.length;
+      document.getElementById('badge-activity').textContent = cloud.transactions.length;
+
+      const zSel = document.getElementById('zone-filter');
+      const cur = zSel.value;
+      const zones = [...new Set([...(c.zones||[]), ...cloud.items.map(i=>i.zone).filter(Boolean)])];
+      zSel.innerHTML = '<option value="all">Semua Area</option>' + zones.map(z=>`<option value="${esc(z)}">${esc(z)}</option>`).join('');
+      if (zones.includes(cur)) zSel.value = cur;
+
+      document.getElementById('meeting-list-preview').innerHTML = (c.meeting_points||[]).map(m => `<div class="p-3 rounded-xl bg-white border text-xs"><strong>${esc(m.name)}</strong><div class="text-slate-500">${esc(m.note||'')}</div></div>`).join('') || '<div class="text-xs text-slate-400">Belum ada titik temu.</div>';
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => `<button onclick="ui.cat='${cat}';refreshUI()" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${ui.cat===cat?'bg-slate-900 text-white':'surface-pill text-slate-700'}">${cat}</button>`).join('');
+
+      renderItems();
+      if (ui.tab === 'wanted') renderWanted();
+      if (ui.tab === 'activity') renderTransactions();
+      if (!document.getElementById('kiosk-shell').classList.contains('hidden')) renderKioskLogs();
+      lucide.createIcons();
+    }
+
+    // INIT
+    document.documentElement.setAttribute('data-theme', pref.theme);
+    document.documentElement.classList.toggle('elderly-mode', pref.elderly);
+    switchTab('explore');
+    syncFromCloud(false);
+    startRealtime();
+  </script>
+</body>
+</html>
