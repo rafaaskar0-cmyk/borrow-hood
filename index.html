@@ -48,7 +48,7 @@
 <body class="antialiased">
 
   <!-- =========================================================
-       VIEW 0: HOMEPAGE LANDING (ORIENTASI + GOOGLE LOGIN)
+       VIEW 0: HOMEPAGE LANDING
        ========================================================= -->
   <div id="landing-shell" class="min-h-screen flex flex-col justify-between px-4 sm:px-6 py-5 max-w-6xl mx-auto gap-8">
     <header class="surface-card rounded-full px-4 sm:px-5 h-16 flex items-center justify-between gap-2 min-w-0">
@@ -58,13 +58,13 @@
         </div>
         <div class="min-w-0">
           <div class="font-extrabold text-base leading-none truncate">NeighborLend</div>
-          <div class="text-[11px] font-semibold text-emerald-700 truncate" id="land-community">Pilot Komunitas</div>
+          <div class="text-[11px] font-semibold text-emerald-700 truncate" id="land-community">NeighborLend Community</div>
         </div>
       </div>
       <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-        <button onclick="toggleLang()" class="surface-pill px-2.5 py-1.5 rounded-full text-xs font-extrabold text-slate-800" id="lang-btn-land">ID | EN</button>
-        <button onclick="openThemeModal()" class="surface-pill p-2 rounded-full text-emerald-700" title="Tema"><i data-lucide="palette" class="w-4 h-4"></i></button>
-        <button onclick="enterApp()" class="px-3.5 sm:px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold whitespace-nowrap" data-i18n="openApp">Buka Aplikasi →</button>
+        <button onclick="toggleLang()" class="surface-pill px-2.5 py-1.5 rounded-full text-xs font-extrabold text-slate-800" id="lang-btn-land">🇮🇩 ID</button>
+        <button onclick="openThemeModal()" class="surface-pill p-2 rounded-full text-emerald-700"><i data-lucide="palette" class="w-4 h-4"></i></button>
+        <button onclick="enterApp()" class="px-3.5 sm:px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold whitespace-nowrap" data-i18n="openApp"></button>
       </div>
     </header>
 
@@ -74,12 +74,8 @@
           <i data-lucide="shield-check" class="w-4 h-4 text-emerald-300 shrink-0"></i>
           <span>NeighborLend • Verified Neighbor Community</span>
         </div>
-        <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight leading-[1.14]" data-i18n="landTitle">
-          Salah Beli atau Jarang Dipakai? Pinjamkan ke Tetangga dengan Aman.
-        </h1>
-        <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed" data-i18n="landDesc">
-          NeighborLend menghubungkan warga untuk saling berbagi & meminjam barang sehari-hari—pilihan Free, Thank-you fee, atau Fair price, serta opsi donasi ke Kas RT.
-        </p>
+        <h1 class="text-2xl sm:text-5xl font-extrabold tracking-tight leading-[1.14]" data-i18n="landTitle"></h1>
+        <p class="text-emerald-100/90 text-sm sm:text-base leading-relaxed" data-i18n="landDesc"></p>
 
         <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2.5 rounded-2xl bg-white/12 border border-white/20 text-xs sm:text-sm font-bold">
           <span>Items shared: <strong class="text-emerald-300" id="land-shared">0</strong></span>
@@ -92,10 +88,10 @@
         <div class="flex flex-wrap items-center gap-2.5 pt-1">
           <button onclick="loginWithGoogle()" class="px-5 py-3 rounded-full bg-white hover:bg-emerald-50 text-slate-900 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.5 12.3c0-.8-.1-1.6-.2-2.3H12v4.5h6.5c-.3 1.5-1.1 2.7-2.4 3.6v3h3.9c2.3-2.1 3.5-5.2 3.5-8.8z"/><path fill="#34A853" d="M12 24c3.2 0 6-1.1 8-3l-3.9-3c-1.1.7-2.5 1.2-4.1 1.2-3.1 0-5.8-2.1-6.8-5H1.2v3.1C3.2 21.3 7.3 24 12 24z"/><path fill="#FBBC05" d="M5.2 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V6.7H1.2C.4 8.3 0 10.1 0 12s.4 3.7 1.2 5.3l4-3.1z"/><path fill="#EA4335" d="M12 4.8c1.8 0 3.3.6 4.6 1.8l3.4-3.4C17.9 1.2 15.2 0 12 0 7.3 0 3.2 2.7 1.2 6.7l4 3.1c1-2.9 3.7-5 6.8-5z"/></svg>
-            <span data-i18n="loginGoogle">Masuk dengan Akun Google</span>
+            <span data-i18n="loginGoogle"></span>
           </button>
           <button onclick="enterApp()" class="px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-1.5">
-            <span data-i18n="guestMode">Jelajahi Langsung</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            <span data-i18n="guestMode"></span> <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </button>
           <a href="https://chat.whatsapp.com/FFWgJC5aTyi5FHZX3AzAha" target="_blank" class="px-4 py-3 rounded-full bg-white/14 hover:bg-white/22 border border-white/25 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5">
             <i data-lucide="headphones" class="w-4 h-4 text-emerald-300"></i> Customer Service
@@ -107,38 +103,35 @@
     <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div class="surface-card rounded-[26px] p-5 space-y-2">
         <div class="w-9 h-9 rounded-2xl bg-emerald-100 text-emerald-700 font-extrabold flex items-center justify-center">1</div>
-        <h3 class="font-extrabold text-base" data-i18n="step1Title">Titip Barang Nganggur</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc">Pilih mode Free, Thank-you fee, atau Fair price. Atur lokasi Google Maps dan aktifkan deposit khusus barang mahal.</p>
+        <h3 class="font-extrabold text-base" data-i18n="step1Title"></h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step1Desc"></p>
       </div>
       <div class="surface-card rounded-[26px] p-5 space-y-2">
         <div class="w-9 h-9 rounded-2xl bg-amber-100 text-amber-800 font-extrabold flex items-center justify-center">2</div>
-        <h3 class="font-extrabold text-base" data-i18n="step2Title">Verified Neighbor & Privasi</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc">Nomor kontak pemilik tersedia untuk bertanya, sementara alamat lengkap baru terbuka setelah permintaan disetujui.</p>
+        <h3 class="font-extrabold text-base" data-i18n="step2Title"></h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step2Desc"></p>
       </div>
       <div class="surface-card rounded-[26px] p-5 space-y-2">
         <div class="w-9 h-9 rounded-2xl bg-sky-100 text-sky-800 font-extrabold flex items-center justify-center">3</div>
-        <h3 class="font-extrabold text-base" data-i18n="step3Title">Dampak & Donasi Kas RT</h3>
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc">Pemilik dapat menyalurkan fee ke Kas RT, membantu tetangga hemat biaya, dan mengurangi limbah barang.</p>
+        <h3 class="font-extrabold text-base" data-i18n="step3Title"></h3>
+        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="step3Desc"></p>
       </div>
     </section>
 
-    <section class="surface-card rounded-[24px] p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
-      <div class="flex flex-wrap gap-2">
-        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold">✓ Live: Cloud Real-Time, Google Maps Pin, Google Login, Dual Language</span>
-        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold">◔ Planned Feature: Escrow Deposit Otomatis & AI Deteksi Goresan</span>
-      </div>
+    <section class="surface-card rounded-[24px] p-4 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold" data-i18n="liveFeatures"></span>
+      <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-bold" data-i18n="plannedFeatures"></span>
     </section>
   </div>
 
   <!-- =========================================================
-       VIEW 1: MAIN WEB APP (ANTI-OFFSIDE RESPONSIVE LAYOUT)
+       VIEW 1: MAIN WEB APP
        ========================================================= -->
   <div id="app-shell" class="hidden">
     <header class="sticky top-3 z-40 px-3 sm:px-6">
       <div class="max-w-6xl mx-auto surface-card rounded-[26px] px-3 sm:px-4 h-16 flex items-center justify-between gap-2 min-w-0">
-        <!-- Brand -->
         <div class="flex items-center gap-2 min-w-0 shrink">
-          <button onclick="showLanding()" title="Beranda / Home" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
+          <button onclick="showLanding()" class="w-9 h-9 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shrink-0">
             <i data-lucide="home" class="w-4 h-4"></i>
           </button>
           <button onclick="openSetupModal()" class="text-left min-w-0">
@@ -146,46 +139,44 @@
               <span class="truncate">NeighborLend</span>
               <span id="cloud-badge" class="px-1.5 py-0.5 rounded-full text-[9px] font-extrabold bg-amber-100 text-amber-800 shrink-0">Sync</span>
             </div>
-            <div class="text-[11px] font-semibold text-emerald-700 mt-0.5 truncate max-w-[115px] sm:max-w-[170px]" id="nav-community">Atur Wilayah</div>
+            <div class="text-[11px] font-semibold text-emerald-700 mt-0.5 truncate max-w-[115px] sm:max-w-[170px]" id="nav-community"></div>
           </button>
         </div>
 
-        <!-- Desktop Tabs -->
         <nav class="hidden lg:flex items-center bg-slate-900/5 p-1 rounded-full border border-white/60 shrink-0">
-          <button onclick="switchTab('explore')" id="nav-explore" class="px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap" data-i18n="tabExplore">Jelajah</button>
+          <button onclick="switchTab('explore')" id="nav-explore" class="px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap" data-i18n="tabExplore"></button>
           <button onclick="switchTab('wanted')" id="nav-wanted" class="px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
-            <span data-i18n="tabWanted">Dicari</span> <span id="badge-wanted" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-900 font-extrabold">0</span>
+            <span data-i18n="tabWanted"></span> <span id="badge-wanted" class="px-1.5 py-0.5 text-[10px] rounded-full bg-amber-500/20 text-amber-900 font-extrabold">0</span>
           </button>
           <button onclick="switchTab('activity')" id="nav-activity" class="px-3.5 py-1.5 rounded-full text-sm font-semibold whitespace-nowrap flex items-center gap-1.5">
-            <span data-i18n="tabRequest">Request</span> <span id="badge-activity" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white font-extrabold">0</span>
+            <span data-i18n="tabRequest"></span> <span id="badge-activity" class="px-1.5 py-0.5 text-[10px] rounded-full bg-emerald-600 text-white font-extrabold">0</span>
           </button>
         </nav>
 
-        <!-- Right Controls (Clean, Zero Overflow) -->
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="toggleLang()" id="lang-btn-app" class="surface-pill px-2 py-1.5 rounded-full text-[11px] font-extrabold text-slate-800">ID</button>
-          <button onclick="openProfileModal()" class="surface-pill px-2.5 py-1.5 rounded-full text-xs font-bold text-slate-800 flex items-center gap-1 max-w-[130px] sm:max-w-[160px]">
+          <button onclick="toggleLang()" id="lang-btn-app" class="surface-pill px-2.5 py-1.5 rounded-full text-[11px] font-extrabold text-slate-800">ID</button>
+          <button onclick="openProfileModal()" class="surface-pill px-2.5 py-1.5 rounded-full text-xs font-bold text-slate-800 flex items-center gap-1 max-w-[130px] sm:max-w-[165px]">
             <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
             <span id="nav-user-label" class="truncate hidden sm:inline">Verified Neighbor</span>
           </button>
-          <button onclick="openThemeModal()" title="Tema" class="surface-pill p-2 rounded-full text-emerald-700 hidden md:flex"><i data-lucide="palette" class="w-4 h-4"></i></button>
-          <button onclick="toggleElderlyMode()" title="Teks Besar" class="surface-pill p-2 rounded-full text-slate-700 hidden sm:flex"><i data-lucide="type" class="w-4 h-4"></i></button>
+          <button onclick="openThemeModal()" class="surface-pill p-2 rounded-full text-emerald-700 hidden md:flex"><i data-lucide="palette" class="w-4 h-4"></i></button>
+          <button onclick="toggleElderlyMode()" class="surface-pill p-2 rounded-full text-slate-700 hidden sm:flex"><i data-lucide="type" class="w-4 h-4"></i></button>
           <button onclick="openAddItemModal()" class="px-3 sm:px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-1 whitespace-nowrap">
-            <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline" data-i18n="btnList">Titip</span>
+            <i data-lucide="plus" class="w-4 h-4"></i><span class="hidden sm:inline" data-i18n="btnList"></span>
           </button>
         </div>
       </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-3.5 sm:px-6 pt-5 pb-28 lg:pb-12 space-y-5">
-      <!-- HERO BAR -->
+      <!-- HERO -->
       <section class="surface-hero rounded-[28px] p-5 sm:p-7 text-white flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div class="space-y-2.5 min-w-0">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/12 border border-white/20 text-emerald-200 text-xs font-bold max-w-full">
             <i data-lucide="badge-check" class="w-3.5 h-3.5 text-emerald-300 shrink-0"></i>
             <span id="hero-pill" class="truncate">NeighborLend • Verified Neighbor</span>
           </div>
-          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug" data-i18n="heroTitle">Pinjam & Berbagi Barang Antar Tetangga</h1>
+          <h1 class="text-xl sm:text-3xl font-extrabold tracking-tight leading-snug" data-i18n="heroTitle"></h1>
           <div class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-emerald-100 bg-white/10 border border-white/15 px-3.5 py-2 rounded-2xl">
             <span class="whitespace-nowrap">Items shared: <strong class="text-white" id="impact-borrowed">0</strong></span>
             <span class="opacity-40">|</span>
@@ -198,7 +189,7 @@
 
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button onclick="openSetupModal()" class="px-4 py-2.5 rounded-full bg-white text-slate-900 hover:bg-emerald-50 text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
-            <i data-lucide="map-pinned" class="w-4 h-4 text-emerald-600"></i> <span data-i18n="btnLocation">Atur Lokasi & Maps</span>
+            <i data-lucide="map-pinned" class="w-4 h-4 text-emerald-600"></i> <span data-i18n="btnLocation"></span>
           </button>
           <a href="https://chat.whatsapp.com/FFWgJC5aTyi5FHZX3AzAha" target="_blank" class="px-4 py-2.5 rounded-full bg-white/14 hover:bg-white/22 border border-white/25 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 whitespace-nowrap">
             <i data-lucide="headphones" class="w-4 h-4 text-emerald-300"></i> Customer Service
@@ -206,53 +197,64 @@
         </div>
       </section>
 
-      <!-- TAB 1: JELAJAH (FIXED GRID - NO OFFSIDE!) -->
+      <!-- TAB 1: EXPLORE (CUSTOM AREA SEARCH + GOOGLE MAPS!) -->
       <section id="view-explore" class="space-y-4">
         <div class="surface-card rounded-[24px] p-3.5 space-y-3">
           <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5">
-            <div class="relative md:col-span-6 min-w-0">
+            <!-- Search Item -->
+            <div class="relative md:col-span-5 min-w-0">
               <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-              <input id="search-input" oninput="renderItems()" placeholder="Cari barang, area, atau pemilik..."
-                class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+              <input id="search-input" oninput="renderItems()" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
             </div>
+
+            <!-- Mode Filter -->
             <div class="md:col-span-3 min-w-0">
               <select id="mode-filter" onchange="renderItems()" class="w-full px-3.5 py-2.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
-                <option value="all">Semua Mode / All Modes</option>
+                <option value="all" id="opt-all-modes"></option>
                 <option value="Free">Free</option>
                 <option value="Thank-you fee">Thank-you fee</option>
                 <option value="Fair price">Fair price</option>
               </select>
             </div>
-            <div class="md:col-span-3 min-w-0">
-              <select id="zone-filter" onchange="renderItems()" class="w-full px-3.5 py-2.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700">
-                <option value="all">Semua Area / All Areas</option>
-              </select>
+
+            <!-- Custom Location / Area Search + Open in Google Maps -->
+            <div class="md:col-span-4 min-w-0 flex gap-1.5">
+              <div class="relative flex-1 min-w-0">
+                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input id="zone-filter" list="area-datalist" oninput="renderItems()"
+                  class="w-full pl-9 pr-3 py-2.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500/30" />
+                <datalist id="area-datalist"></datalist>
+              </div>
+              <button onclick="openCustomAreaMaps()" title="Google Maps" class="px-3 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1 shrink-0 whitespace-nowrap">
+                <i data-lucide="map" class="w-3.5 h-3.5 text-emerald-400"></i> Maps
+              </button>
             </div>
           </div>
+
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="category-pills"></div>
         </div>
 
         <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
       </section>
 
-      <!-- TAB 2: DICARI (KALENDER & JAM ASLI) -->
+      <!-- TAB 2: WANTED (WITH CALENDAR + GOOGLE MAPS) -->
       <section id="view-wanted" class="hidden space-y-4">
         <div class="surface-card rounded-[26px] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="space-y-2">
             <div class="flex flex-wrap gap-2">
-              <button onclick="ui.urg='all';renderWanted()" id="urg-all" class="px-3 py-1 rounded-full text-xs font-bold">Semua</button>
-              <button onclick="ui.urg='hari-ini';renderWanted()" id="urg-hari-ini" class="px-3 py-1 rounded-full text-xs font-bold">🔥 Butuh Hari Ini</button>
-              <button onclick="ui.urg='minggu-ini';renderWanted()" id="urg-minggu-ini" class="px-3 py-1 rounded-full text-xs font-bold">Terjadwal</button>
+              <button onclick="ui.urg='all';renderWanted()" id="urg-all" class="px-3 py-1 rounded-full text-xs font-bold"></button>
+              <button onclick="ui.urg='hari-ini';renderWanted()" id="urg-hari-ini" class="px-3 py-1 rounded-full text-xs font-bold"></button>
+              <button onclick="ui.urg='minggu-ini';renderWanted()" id="urg-minggu-ini" class="px-3 py-1 rounded-full text-xs font-bold"></button>
             </div>
-            <h2 class="text-xl font-extrabold" data-i18n="wantedBoardTitle">Papan "Dicari"</h2>
-            <p class="text-xs sm:text-sm text-slate-600" data-i18n="wantedBoardDesc">Pilih tanggal, hari, dan jam spesifik kapan kamu membutuhkan barangnya.</p>
+            <h2 class="text-xl font-extrabold" data-i18n="wantedBoardTitle"></h2>
+            <p class="text-xs sm:text-sm text-slate-600" data-i18n="wantedBoardDesc"></p>
           </div>
-          <button onclick="openWantedModal()" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold self-start sm:self-center whitespace-nowrap" data-i18n="btnPostWanted">+ Posting "Dicari"</button>
+          <button onclick="openWantedModal()" class="px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold self-start sm:self-center whitespace-nowrap" data-i18n="btnPostWanted"></button>
         </div>
         <div id="wanted-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 3: REQUEST & PASS -->
+      <!-- TAB 3: REQUESTS (OWNERSHIP-PROTECTED) -->
       <section id="view-activity" class="hidden space-y-4">
         <div id="transactions-list" class="space-y-4"></div>
       </section>
@@ -261,23 +263,21 @@
     <!-- FOOTER -->
     <footer class="max-w-6xl mx-auto px-3.5 sm:px-6 pb-28 lg:pb-10">
       <div class="surface-card rounded-[24px] p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-600">
-        <div>
-          <strong class="text-slate-900">NeighborLend</strong> — <span data-i18n="footerNote">Platform penghubung berbagi antar warga. Alamat lengkap baru terbuka setelah disetujui.</span>
-        </div>
+        <div><strong class="text-slate-900">NeighborLend</strong> — <span data-i18n="footerNote"></span></div>
         <div class="flex flex-wrap items-center gap-3 font-bold shrink-0">
           <a href="https://chat.whatsapp.com/FFWgJC5aTyi5FHZX3AzAha" target="_blank" class="text-emerald-700 hover:underline flex items-center gap-1"><i data-lucide="headphones" class="w-3.5 h-3.5"></i> Customer Service</a>
-          <button onclick="toggleKioskMode(true)" class="hover:text-emerald-700">Mode Pos</button>
-          <button onclick="openThemeModal()" class="hover:text-emerald-700">Tema</button>
+          <button onclick="toggleKioskMode(true)" class="hover:text-emerald-700" data-i18n="kioskBtn"></button>
+          <button onclick="openThemeModal()" class="hover:text-emerald-700" data-i18n="themeBtn"></button>
         </div>
       </div>
     </footer>
 
-    <!-- MOBILE BOTTOM BAR -->
+    <!-- MOBILE TAB BAR -->
     <nav class="lg:hidden fixed bottom-4 inset-x-4 z-40 surface-strong rounded-full px-3 py-2 flex items-center justify-around">
-      <button onclick="switchTab('explore')" id="m-nav-explore" class="flex flex-col items-center text-[11px] font-bold text-emerald-700 px-3 py-1"><i data-lucide="compass" class="w-5 h-5"></i><span data-i18n="tabExplore">Jelajah</span></button>
-      <button onclick="switchTab('wanted')" id="m-nav-wanted" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="megaphone" class="w-5 h-5"></i><span data-i18n="tabWanted">Dicari</span></button>
+      <button onclick="switchTab('explore')" id="m-nav-explore" class="flex flex-col items-center text-[11px] font-bold text-emerald-700 px-3 py-1"><i data-lucide="compass" class="w-5 h-5"></i><span data-i18n="tabExplore"></span></button>
+      <button onclick="switchTab('wanted')" id="m-nav-wanted" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="megaphone" class="w-5 h-5"></i><span data-i18n="tabWanted"></span></button>
       <button onclick="openAddItemModal()" class="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center shadow-lg"><i data-lucide="plus" class="w-5 h-5"></i></button>
-      <button onclick="switchTab('activity')" id="m-nav-activity" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="clipboard-check" class="w-5 h-5"></i><span data-i18n="tabRequest">Request</span></button>
+      <button onclick="switchTab('activity')" id="m-nav-activity" class="flex flex-col items-center text-[11px] font-semibold text-slate-600 px-3 py-1"><i data-lucide="clipboard-check" class="w-5 h-5"></i><span data-i18n="tabRequest"></span></button>
     </nav>
   </div>
 
@@ -285,21 +285,21 @@
   <section id="kiosk-shell" class="hidden min-h-screen p-4 sm:p-8 max-w-4xl mx-auto space-y-6">
     <div class="surface-strong rounded-[28px] p-5 flex justify-between items-center gap-3">
       <div>
-        <div class="text-xs font-extrabold text-emerald-700 uppercase">NeighborLend • Mode Pos / Titik Drop</div>
-        <h1 class="text-xl font-extrabold" id="kiosk-title">Titik Drop Komunitas</h1>
+        <div class="text-xs font-extrabold text-emerald-700 uppercase">NeighborLend • <span data-i18n="kioskBtn"></span></div>
+        <h1 class="text-xl font-extrabold" id="kiosk-title">Drop-off Point</h1>
       </div>
-      <button onclick="toggleKioskMode(false)" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold">Kembali</button>
+      <button onclick="toggleKioskMode(false)" class="px-4 py-2 rounded-full bg-slate-900 text-white text-sm font-bold" data-i18n="back"></button>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-      <button onclick="openKioskModal('TERIMA TITIPAN')" class="rounded-[30px] p-8 bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-left shadow-xl min-h-[180px] flex flex-col justify-between">
-        <i data-lucide="package-plus" class="w-10 h-10"></i><div class="text-2xl font-extrabold mt-4">Catat Terima Titipan</div>
+      <button onclick="openKioskModal('DROP-OFF')" class="rounded-[30px] p-8 bg-gradient-to-br from-emerald-600 to-teal-700 text-white text-left shadow-xl min-h-[180px] flex flex-col justify-between">
+        <i data-lucide="package-plus" class="w-10 h-10"></i><div class="text-2xl font-extrabold mt-4" data-i18n="kioskIn"></div>
       </button>
-      <button onclick="openKioskModal('PENYERAHAN')" class="rounded-[30px] p-8 bg-slate-900 text-white text-left shadow-xl min-h-[180px] flex flex-col justify-between">
-        <i data-lucide="qr-code" class="w-10 h-10 text-sky-300"></i><div class="text-2xl font-extrabold mt-4">Catat Penyerahan</div>
+      <button onclick="openKioskModal('PICKUP')" class="rounded-[30px] p-8 bg-slate-900 text-white text-left shadow-xl min-h-[180px] flex flex-col justify-between">
+        <i data-lucide="qr-code" class="w-10 h-10 text-sky-300"></i><div class="text-2xl font-extrabold mt-4" data-i18n="kioskOut"></div>
       </button>
     </div>
     <div class="surface-strong rounded-[28px] p-5 space-y-3">
-      <h3 class="font-extrabold">Log Serah Terima</h3>
+      <h3 class="font-extrabold" data-i18n="kioskLog"></h3>
       <div id="kiosk-log-list" class="space-y-2"></div>
     </div>
   </section>
@@ -317,80 +317,87 @@
     // TEMPEL PUBLISHABLE KEY SUPABASE KAMU DI BARIS BAWAH INI
     // =========================================================================
     const SUPABASE_URL = 'https://urscqarettcjpikhhrox.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_MIauvH_QMxXfer18pPZDAQ_OXLB4A8l';
-    const CS_WA_URL = 'https://chat.whatsapp.com/FFWgJC5aTyi5FHZX3AzAha';
+    const SUPABASE_KEY = '149082386907-qoai462ttbsbahoi3ao78r5p9olu9iac.apps.googleusercontent.com';
     // =========================================================================
 
     const CATEGORIES = ['Semua', 'Dapur', 'Perkakas', 'Kamera & Hobi', 'Outdoor', 'Bayi & Anak', 'Lainnya'];
-    const db = !SUPABASE_KEY.includes('TEMPEL_') ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const CAT_TEXT = {
+      id: { Semua:'Semua', Dapur:'Dapur', Perkakas:'Perkakas', 'Kamera & Hobi':'Kamera & Hobi', Outdoor:'Outdoor', 'Bayi & Anak':'Bayi & Anak', Lainnya:'Lainnya' },
+      en: { Semua:'All', Dapur:'Kitchen', Perkakas:'Tools', 'Kamera & Hobi':'Camera & Hobby', Outdoor:'Outdoor', 'Bayi & Anak':'Baby & Kids', Lainnya:'Other' }
+    };
+    const STATUS_TEXT = {
+      id: { Permintaan:'Permintaan', Disetujui:'Disetujui', Diambil:'Diambil', Dikembalikan:'Dikembalikan' },
+      en: { Permintaan:'Pending', Disetujui:'Approved', Diambil:'Picked Up', Dikembalikan:'Returned' }
+    };
 
-    // 2-LANGUAGE DICTIONARY (ID & EN)
     const I18N = {
       id: {
-        openApp: 'Buka Aplikasi →',
-        landTitle: 'Salah Beli atau Jarang Dipakai? Pinjamkan ke Tetangga dengan Aman.',
-        landDesc: 'NeighborLend menghubungkan warga untuk saling berbagi & meminjam barang sehari-hari—pilihan Free, Thank-you fee, atau Fair price, serta opsi donasi ke Kas RT.',
-        loginGoogle: 'Masuk dengan Akun Google',
-        guestMode: 'Jelajahi Langsung',
-        step1Title: 'Titip Barang Nganggur',
-        step1Desc: 'Pilih mode Free, Thank-you fee, atau Fair price. Atur lokasi Google Maps dan aktifkan deposit khusus barang mahal.',
-        step2Title: 'Verified Neighbor & Privasi',
-        step2Desc: 'Nomor kontak pemilik tersedia untuk bertanya, sementara alamat lengkap baru terbuka setelah permintaan disetujui.',
-        step3Title: 'Dampak & Donasi Kas RT',
-        step3Desc: 'Pemilik dapat menyalurkan fee ke Kas RT, membantu tetangga hemat biaya, dan mengurangi limbah barang.',
-        tabExplore: 'Jelajah', tabWanted: 'Dicari', tabRequest: 'Request', btnList: 'Titip',
-        heroTitle: 'Pinjam & Berbagi Barang Antar Tetangga',
-        btnLocation: 'Atur Lokasi & Maps',
-        wantedBoardTitle: 'Papan "Dicari"',
-        wantedBoardDesc: 'Pilih tanggal, hari, dan jam spesifik kapan kamu membutuhkan barangnya.',
-        btnPostWanted: '+ Posting "Dicari"',
-        footerNote: 'Platform penghubung berbagi antar warga. Alamat lengkap baru terbuka setelah disetujui.',
-        searchPh: 'Cari barang, area, kota, atau pemilik...',
-        emptyItems: 'Belum Ada Barang',
-        emptyItemsDesc: 'Klik + Titip untuk menambahkan barang dengan mode Free, Thank-you fee, atau Fair price.',
-        btnFirstItem: '+ Titip Barang Pertama',
-        contactOwner: 'Hubungi Pemilik'
+        openApp:'Buka Aplikasi →', landTitle:'Salah Beli atau Jarang Dipakai? Pinjamkan ke Tetangga dengan Aman.',
+        landDesc:'NeighborLend menghubungkan warga untuk saling berbagi & meminjam barang sehari-hari—pilihan Free, Thank-you fee, atau Fair price, serta opsi donasi ke Kas RT.',
+        loginGoogle:'Masuk dengan Akun Google', guestMode:'Jelajahi Langsung',
+        step1Title:'Titip Barang Nganggur', step1Desc:'Pilih mode Free, Thank-you fee, atau Fair price. Atur lokasi Google Maps dan aktifkan deposit khusus barang mahal.',
+        step2Title:'Verified Neighbor & Privasi', step2Desc:'Nomor kontak pemilik tersedia untuk bertanya, sementara alamat lengkap baru terbuka setelah permintaan disetujui.',
+        step3Title:'Dampak & Donasi Kas RT', step3Desc:'Pemilik dapat menyalurkan fee ke Kas RT, membantu tetangga hemat biaya, dan mengurangi limbah barang.',
+        liveFeatures:'✓ Live: Cloud Real-Time, Google Maps, Login Google, Hak Milik Akun, 2 Bahasa',
+        plannedFeatures:'◔ Planned Feature: Escrow Deposit Otomatis & AI Deteksi Goresan',
+        tabExplore:'Jelajah', tabWanted:'Dicari', tabRequest:'Request', btnList:'Titip',
+        heroTitle:'Pinjam & Berbagi Barang Antar Tetangga', btnLocation:'Atur Lokasi & Maps',
+        wantedBoardTitle:'Papan "Dicari"', wantedBoardDesc:'Pilih tanggal, hari, jam, dan titik temu Google Maps untuk barang yang kamu butuhkan.',
+        btnPostWanted:'+ Posting "Dicari"', footerNote:'Platform penghubung berbagi antar warga. Alamat lengkap baru terbuka setelah disetujui.',
+        kioskBtn:'Mode Pos', themeBtn:'Tema', back:'Kembali', kioskIn:'Catat Terima Titipan', kioskOut:'Catat Penyerahan', kioskLog:'Log Serah Terima',
+        searchPh:'Cari barang atau pemilik...', areaPh:'Cari / ketik area mana saja...', allModes:'Semua Mode',
+        avail:'● Tersedia', borrowed:'Dipinjam', noDep:'Tanpa Deposit', perDay:'/hr', contact:'Kontak', detail:'Detail',
+        urgAll:'Semua', urgToday:'🔥 Butuh Hari Ini', urgSched:'Terjadwal',
+        emptyItems:'Belum Ada Barang', emptyItemsDesc:'Klik + Titip untuk menambahkan barang milikmu.', btnFirstItem:'+ Titip Barang Pertama',
+        emptyWanted:'Belum ada permintaan di Papan Dicari.', emptyTx:'Belum ada aktivitas pinjam/permintaan untuk akunmu.',
+        publish:'Publikasikan', del:'Hapus', offerWa:'Tawarkan via WA', openMaps:'Buka Google Maps', checkMaps:'Cek Area di Maps',
+        myListing:'Milikmu', incoming:'Permintaan Masuk (Barangmu)', myReq:'Permintaan Pinjamku',
+        approveBtn:'Setujui & Buka Alamat/Maps ✓', waitOwner:'Menunggu persetujuan pemilik barang...',
+        pickupBtn:'Ambil & Foto Kondisi Awal', returnBtn:'Kembalikan & Foto Akhir', doneText:'✓ Selesai dikembalikan'
       },
       en: {
-        openApp: 'Open App →',
-        landTitle: 'Bought by Mistake or Rarely Used? Lend It Safely to Neighbors.',
-        landDesc: 'NeighborLend connects neighbors to share everyday items—choose Free, Thank-you fee, or Fair price, with an option to donate fees to the RT community fund.',
-        loginGoogle: 'Sign in with Google',
-        guestMode: 'Explore as Guest',
-        step1Title: 'List Unused Items',
-        step1Desc: 'Pick Free, Thank-you fee, or Fair price. Pin your Google Maps area and enable deposit only for high-value items.',
-        step2Title: 'Verified Neighbor & Privacy',
-        step2Desc: 'Owner contact number is available for item questions, while exact address is shown only after approval.',
-        step3Title: 'Real Impact & RT Fund',
-        step3Desc: 'Donate optional fees to the RT fund, help neighbors save money, and reduce unnecessary waste.',
-        tabExplore: 'Explore', tabWanted: 'Wanted', tabRequest: 'Requests', btnList: 'List Item',
-        heroTitle: 'Borrow & Share Everyday Items with Neighbors',
-        btnLocation: 'Location & Maps',
-        wantedBoardTitle: '"Wanted" Board',
-        wantedBoardDesc: 'Pick the exact calendar date, day, and time you need an item.',
-        btnPostWanted: '+ Post Request',
-        footerNote: 'Community item-sharing connector. Exact address is shown after approval.',
-        searchPh: 'Search items, area, city, or owner...',
-        emptyItems: 'No Items Yet',
-        emptyItemsDesc: 'Click + List Item to add an item with Free, Thank-you fee, or Fair price mode.',
-        btnFirstItem: '+ List First Item',
-        contactOwner: 'Contact Owner'
+        openApp:'Open App →', landTitle:'Bought by Mistake or Rarely Used? Lend It Safely to Neighbors.',
+        landDesc:'NeighborLend connects neighbors to share everyday items—choose Free, Thank-you fee, or Fair price, with an option to donate fees to the RT community fund.',
+        loginGoogle:'Sign in with Google', guestMode:'Explore as Guest',
+        step1Title:'List Unused Items', step1Desc:'Pick Free, Thank-you fee, or Fair price. Pin Google Maps and enable deposit only for high-value items.',
+        step2Title:'Verified Neighbor & Privacy', step2Desc:'Owner contact number is available for questions, while exact address is shown only after approval.',
+        step3Title:'Real Impact & RT Fund', step3Desc:'Donate optional fees to the RT fund, help neighbors save money, and reduce household waste.',
+        liveFeatures:'✓ Live: Cloud Real-Time, Google Maps, Google Login, Account Ownership, Bilingual',
+        plannedFeatures:'◔ Planned Feature: Automated Escrow Deposit & AI Scratch Detection',
+        tabExplore:'Explore', tabWanted:'Wanted', tabRequest:'Requests', btnList:'List Item',
+        heroTitle:'Borrow & Share Everyday Items with Neighbors', btnLocation:'Location & Maps',
+        wantedBoardTitle:'"Wanted" Board', wantedBoardDesc:'Pick the exact calendar date, day, time, and Google Maps meeting point for items you need.',
+        btnPostWanted:'+ Post Request', footerNote:'Community item-sharing connector. Exact address is shown after approval.',
+        kioskBtn:'Drop-off Kiosk', themeBtn:'Theme', back:'Back', kioskIn:'Log Item Drop-off', kioskOut:'Log Item Pickup', kioskLog:'Handover Log',
+        searchPh:'Search items or owners...', areaPh:'Search or type any area/city...', allModes:'All Modes',
+        avail:'● Available', borrowed:'Borrowed', noDep:'No Deposit', perDay:'/day', contact:'Contact', detail:'Details',
+        urgAll:'All', urgToday:'🔥 Needed Today', urgSched:'Scheduled',
+        emptyItems:'No Items Yet', emptyItemsDesc:'Click + List Item to add your first item.', btnFirstItem:'+ List First Item',
+        emptyWanted:'No requests on the Wanted Board yet.', emptyTx:'No borrow requests for your account yet.',
+        publish:'Publish', del:'Delete', offerWa:'Offer via WA', openMaps:'Open Google Maps', checkMaps:'View Area on Maps',
+        myListing:'Your Item', incoming:'Incoming Request (Your Item)', myReq:'My Borrow Request',
+        approveBtn:'Approve & Reveal Address/Maps ✓', waitOwner:'Waiting for item owner approval...',
+        pickupBtn:'Pick Up & Initial Photo', returnBtn:'Return & Condition Check', doneText:'✓ Returned safely'
       }
     };
 
+    const db = !SUPABASE_KEY.includes('TEMPEL_') ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
     const localPref = JSON.parse(localStorage.getItem('nl_local_pref') || '{}');
+    if (!localPref.guestId) localPref.guestId = 'guest_' + Math.random().toString(36).slice(2, 10);
     const pref = {
-      lang: localPref.lang || 'id',
-      theme: localPref.theme || 'liquid',
-      elderly: !!localPref.elderly,
-      userName: localPref.userName || '',
-      userPhone: localPref.userPhone || '',
-      enteredApp: !!localPref.enteredApp
+      lang: localPref.lang || 'id', theme: localPref.theme || 'liquid', elderly: !!localPref.elderly,
+      userName: localPref.userName || '', userPhone: localPref.userPhone || '',
+      enteredApp: !!localPref.enteredApp, guestId: localPref.guestId
     };
     const savePref = () => localStorage.setItem('nl_local_pref', JSON.stringify(pref));
     const t = k => (I18N[pref.lang] || I18N.id)[k] || k;
+    const catLabel = c => (CAT_TEXT[pref.lang] || CAT_TEXT.id)[c] || c;
+    const statusLabel = s => (STATUS_TEXT[pref.lang] || STATUS_TEXT.id)[s] || s;
 
     let authUser = null;
+    // Unique Account Identity (Google UID if signed in, else device guestId)
+    const myUid = () => authUser ? authUser.id : pref.guestId;
+
     const cloud = {
       config: { community_name: '', community_address: '', zones: [], meeting_points: [], impact_borrowed: 0, impact_saved: 0, impact_co2: 0 },
       items: [], wanted: [], transactions: [], kioskLogs: []
@@ -399,30 +406,23 @@
 
     const esc = s => String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
     const waNum = p => { let d = String(p || '').replace(/\D/g, ''); return d.startsWith('0') ? '62' + d.slice(1) : d; };
-    const formatPhoneDisplay = p => { const d = waNum(p); return d ? '+' + d : '-'; };
+    const formatPhone = p => { const d = waNum(p); return d ? '+' + d : '-'; };
     const rp = n => { n = Number(n) || 0; return n === 0 ? 'Rp 0' : 'Rp' + n.toLocaleString('id-ID'); };
-    const fallbackSVG = c => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380"><rect width="600" height="380" fill="#ECFDF5"/><text x="300" y="195" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#065F46">${esc(c||'Item')}</text></svg>`);
+    const fallbackSVG = c => 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="380"><rect width="600" height="380" fill="#ECFDF5"/><text x="300" y="195" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="700" fill="#065F46">${esc(catLabel(c))}</text></svg>`);
 
-    // Pack/Unpack Exact Address + Google Maps Link cleanly without extra SQL!
-    function packAddr(addr, maps) { return maps ? `${addr} ||MAPS|| ${maps}` : addr; }
-    function unpackAddr(raw) {
-      const parts = String(raw || '').split(' ||MAPS|| ');
-      return { address: parts[0] || '', mapsUrl: parts[1] || '' };
-    }
-    function makeMapsLink(queryOrUrl) {
-      const s = String(queryOrUrl || '').trim();
-      if (!s) return '';
-      if (s.startsWith('http://') || s.startsWith('https://')) return s;
-      return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s);
+    function packAddr(text, maps) { return maps ? `${text} ||MAPS|| ${maps}` : text; }
+    function unpackAddr(raw) { const p = String(raw || '').split(' ||MAPS|| '); return { text: p[0] || '', mapsUrl: p[1] || '' }; }
+    function makeMapsLink(q) {
+      const s = String(q || '').trim();
+      if (!s) return 'https://www.google.com/maps';
+      return (s.startsWith('http://') || s.startsWith('https://')) ? s : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s);
     }
 
-    // Format Real Calendar Date + Time -> "Sabtu, 28 Nov 2026 • 14:30"
     function formatDateTimeHuman(dateStr, timeStr) {
       if (!dateStr) return '';
       const d = new Date(dateStr + 'T' + (timeStr || '09:00'));
-      const locale = pref.lang === 'en' ? 'en-GB' : 'id-ID';
-      const dayDate = d.toLocaleDateString(locale, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' });
-      return timeStr ? `${dayDate} • ${timeStr}` : dayDate;
+      const loc = pref.lang === 'en' ? 'en-GB' : 'id-ID';
+      return d.toLocaleDateString(loc, { weekday: 'long', day: 'numeric', month: 'short', year: 'numeric' }) + (timeStr ? ` • ${timeStr}` : '');
     }
 
     function compressPhoto(file, cb) {
@@ -442,87 +442,63 @@
       r.readAsDataURL(file);
     }
 
-    function useMyGPS(targetInputId) {
-      if (!navigator.geolocation) return toast('Browser tidak mendukung GPS.');
-      toast(pref.lang === 'en' ? 'Getting GPS location...' : 'Mengambil lokasi GPS...');
+    function useMyGPS(inputId) {
+      if (!navigator.geolocation) return toast('GPS not supported.');
+      toast(pref.lang === 'en' ? 'Getting GPS pin...' : 'Mengambil lokasi GPS...');
       navigator.geolocation.getCurrentPosition(pos => {
-        const link = `https://www.google.com/maps?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
-        const el = document.getElementById(targetInputId);
-        if (el) el.value = link;
-        toast(pref.lang === 'en' ? 'Google Maps pin filled!' : 'Pin Google Maps berhasil diisi!');
-      }, () => toast('Izin GPS ditolak. Kamu bisa tempel link Google Maps secara manual.'));
+        const el = document.getElementById(inputId);
+        if (el) el.value = `https://www.google.com/maps?q=${pos.coords.latitude.toFixed(6)},${pos.coords.longitude.toFixed(6)}`;
+        toast(pref.lang === 'en' ? 'Google Maps pin filled!' : 'Pin Google Maps terisi!');
+      }, () => toast(pref.lang === 'en' ? 'GPS denied. Paste Maps link manually.' : 'Izin GPS ditolak. Tempel link Google Maps manual.'));
     }
 
-    function copyText(text) {
-      navigator.clipboard?.writeText(text).then(() => toast(pref.lang === 'en' ? 'Copied: ' + text : 'Nomor disalin: ' + text));
+    function openCustomAreaMaps() {
+      const val = document.getElementById('zone-filter').value.trim() || cloud.config.community_address || cloud.config.community_name || 'Indonesia';
+      window.open(makeMapsLink(val), '_blank');
     }
 
-    function toast(msg) {
-      document.getElementById('toast-msg').textContent = msg;
-      const el = document.getElementById('toast');
-      el.classList.remove('hidden'); lucide.createIcons();
-      setTimeout(() => el.classList.add('hidden'), 3600);
-    }
+    function copyText(txt) { navigator.clipboard?.writeText(txt).then(() => toast((pref.lang === 'en' ? 'Copied: ' : 'Disalin: ') + txt)); }
+    function toast(msg) { document.getElementById('toast-msg').textContent = msg; const el = document.getElementById('toast'); el.classList.remove('hidden'); lucide.createIcons(); setTimeout(() => el.classList.add('hidden'), 3600); }
     function openModal(html) { document.getElementById('modal-content').innerHTML = html; document.getElementById('modal-backdrop').classList.remove('hidden'); lucide.createIcons(); }
     function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
 
     // ==========================================
-    // LANGUAGE TOGGLE (ID <-> EN)
+    // LANGUAGE SWITCHER (100% CONSISTENT)
     // ==========================================
     function applyLanguage() {
       document.documentElement.lang = pref.lang;
       document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
-      const searchEl = document.getElementById('search-input');
-      if (searchEl) searchEl.placeholder = t('searchPh');
+      const s = document.getElementById('search-input'); if (s) s.placeholder = t('searchPh');
+      const z = document.getElementById('zone-filter'); if (z) z.placeholder = t('areaPh');
+      const am = document.getElementById('opt-all-modes'); if (am) am.textContent = t('allModes');
       const l1 = document.getElementById('lang-btn-land'); if (l1) l1.textContent = pref.lang === 'id' ? '🇮🇩 ID' : '🇬🇧 EN';
       const l2 = document.getElementById('lang-btn-app'); if (l2) l2.textContent = pref.lang.toUpperCase();
     }
 
     function toggleLang() {
       pref.lang = pref.lang === 'id' ? 'en' : 'id';
-      savePref();
-      applyLanguage();
-      refreshUI();
-      toast(pref.lang === 'en' ? 'Language switched to English' : 'Bahasa diubah ke Indonesia');
+      savePref(); applyLanguage(); refreshUI();
+      toast(pref.lang === 'en' ? 'Switched to English' : 'Bahasa diubah ke Indonesia');
     }
 
     // ==========================================
-    // LANDING, GOOGLE LOGIN & OWNER PROFILE CONTACT
+    // AUTH & PROFILES
     // ==========================================
-    function enterApp() {
-      pref.enteredApp = true; savePref();
-      document.getElementById('landing-shell').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-      lucide.createIcons();
-    }
-    function showLanding() {
-      pref.enteredApp = false; savePref();
-      document.getElementById('app-shell').classList.add('hidden');
-      document.getElementById('kiosk-shell').classList.add('hidden');
-      document.getElementById('landing-shell').classList.remove('hidden');
-      lucide.createIcons();
-    }
+    function enterApp() { pref.enteredApp = true; savePref(); document.getElementById('landing-shell').classList.add('hidden'); document.getElementById('app-shell').classList.remove('hidden'); lucide.createIcons(); }
+    function showLanding() { pref.enteredApp = false; savePref(); document.getElementById('app-shell').classList.add('hidden'); document.getElementById('kiosk-shell').classList.add('hidden'); document.getElementById('landing-shell').classList.remove('hidden'); lucide.createIcons(); }
 
     async function loginWithGoogle() {
       if (!db) return toast('Tempel SUPABASE_KEY dulu di index.html.');
-      const { error } = await db.auth.signInWithOAuth({
-        provider: 'google',
-        options: { redirectTo: window.location.origin + window.location.pathname }
-      });
-      if (error) { toast('Login Google gagal: ' + error.message); enterApp(); }
+      const { error } = await db.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: window.location.origin + window.location.pathname } });
+      if (error) { toast('Google Login error: ' + error.message); enterApp(); }
     }
-
-    async function logoutGoogle() {
-      if (db) await db.auth.signOut();
-      authUser = null; closeModal(); refreshUI(); toast('Signed out.');
-    }
+    async function logoutGoogle() { if (db) await db.auth.signOut(); authUser = null; closeModal(); refreshUI(); toast(pref.lang === 'en' ? 'Signed out.' : 'Berhasil keluar.'); }
 
     function openProfileModal() {
       const name = authUser?.user_metadata?.full_name || pref.userName || 'Neighbor';
-      const email = authUser?.email || (pref.lang === 'en' ? 'Guest Mode' : 'Mode Tamu');
+      const email = authUser?.email || (pref.lang === 'en' ? 'Guest Mode (Sign in with Google to own listings across devices)' : 'Mode Tamu (Login Google agar kepemilikan barang aman)');
       const avatar = authUser?.user_metadata?.avatar_url;
-      const phone = formatPhoneDisplay(pref.userPhone);
       openModal(`
         <div class="p-6 space-y-4">
           <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">${pref.lang==='en'?'My Profile':'Profil Saya'}</h3><button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
@@ -531,8 +507,8 @@
             <div class="min-w-0">
               <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 text-[11px] font-bold mb-1"><i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Neighbor</div>
               <div class="font-extrabold text-lg truncate">${esc(name)}</div>
-              <div class="text-xs text-emerald-100/80 truncate">${esc(email)}</div>
-              <div class="text-xs text-amber-200 font-bold mt-1">WA / Telp: ${esc(phone)}</div>
+              <div class="text-xs text-emerald-100/80 break-words">${esc(email)}</div>
+              <div class="text-xs text-amber-200 font-bold mt-1">📞 ${esc(formatPhone(pref.userPhone))}</div>
             </div>
           </div>
           ${authUser ? `<button onclick="logoutGoogle()" class="w-full py-3 rounded-full bg-rose-50 text-rose-700 border border-rose-200 font-bold text-sm">${pref.lang==='en'?'Sign Out Google':'Keluar Akun Google'}</button>` : `<button onclick="loginWithGoogle()" class="w-full py-3 rounded-full bg-slate-900 text-white font-bold text-sm">${t('loginGoogle')}</button>`}
@@ -541,49 +517,34 @@
       `);
     }
 
-    // OWNER PROFILE POPUP (WITH VISIBLE CONTACT NUMBER TO ASK ABOUT ITEM!)
     function openOwnerProfile(itemId, ev) {
       if (ev) ev.stopPropagation();
       const i = cloud.items.find(x => x.id === itemId);
       if (!i) return;
-      const phoneDisp = formatPhoneDisplay(i.phone);
+      const phoneDisp = formatPhone(i.phone);
       const askMsg = encodeURIComponent(pref.lang === 'en'
-        ? `Hi ${i.owner}, I saw "${i.title}" on NeighborLend. May I ask a few details before borrowing?`
-        : `Halo ${i.owner}, saya lihat "${i.title}" di NeighborLend. Boleh tanya-tanya dulu perihal barang yang mau dipinjam?`);
+        ? `Hi ${i.owner}, I saw "${i.title}" on NeighborLend. May I ask about this item before borrowing?`
+        : `Halo ${i.owner}, saya lihat "${i.title}" di NeighborLend. Boleh tanya-tanya perihal barang yang mau dipinjam?`);
       openModal(`
         <div class="p-6 space-y-4">
-          <div class="flex justify-between items-center">
-            <h3 class="text-lg font-extrabold">${pref.lang==='en'?'Owner Profile & Contact':'Profil Pemilik & Kontak'}</h3>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-          </div>
+          <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">${pref.lang==='en'?'Owner Profile & Contact':'Profil Pemilik & Kontak'}</h3><button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
           <div class="surface-hero rounded-3xl p-5 text-white space-y-3">
             <div class="flex items-center gap-3.5">
               <div class="w-12 h-12 rounded-full bg-emerald-500/30 border border-white/40 flex items-center justify-center font-extrabold text-lg shrink-0">${esc((i.owner||'N')[0])}</div>
               <div class="min-w-0">
                 <div class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 text-[11px] font-bold"><i data-lucide="badge-check" class="w-3.5 h-3.5"></i> Verified Neighbor</div>
                 <div class="font-extrabold text-lg truncate mt-0.5">${esc(i.owner)}</div>
-                <div class="text-xs text-emerald-100/80">${esc(i.zone)}</div>
+                <div class="text-xs text-emerald-100/80 truncate">${esc(i.zone)}</div>
               </div>
             </div>
             <div class="bg-white/12 border border-white/20 rounded-2xl p-3 flex items-center justify-between gap-2">
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">${pref.lang==='en'?'Contact Number (Ask about item)':'Nomor yang Bisa Dihubungi'}</div>
-                <div class="text-base font-extrabold text-white mt-0.5">${esc(phoneDisp)}</div>
-              </div>
+              <div><div class="text-[10px] uppercase tracking-wider text-emerald-200 font-bold">${pref.lang==='en'?'Phone / WhatsApp':'Nomor yang Bisa Dihubungi'}</div><div class="text-base font-extrabold mt-0.5">${esc(phoneDisp)}</div></div>
               <button onclick="copyText('${esc(phoneDisp)}')" class="px-3 py-1.5 rounded-full bg-white text-slate-900 text-xs font-bold shrink-0">Copy</button>
             </div>
           </div>
-          <div class="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-2xl p-3">
-            ${pref.lang==='en'?'Item':'Barang'}: <strong>${esc(i.title)}</strong><br>
-            <span class="text-emerald-800 font-semibold">Exact address is shown after approval.</span>
-          </div>
           <div class="grid grid-cols-2 gap-2.5">
-            <a href="https://wa.me/${i.phone}?text=${askMsg}" target="_blank" class="py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
-              <i data-lucide="message-circle" class="w-4 h-4"></i> Chat WhatsApp
-            </a>
-            <a href="tel:${esc(phoneDisp)}" class="py-3 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5">
-              <i data-lucide="phone" class="w-4 h-4"></i> ${pref.lang==='en'?'Call Now':'Telepon'}
-            </a>
+            <a href="https://wa.me/${i.phone}?text=${askMsg}" target="_blank" class="py-3 rounded-full bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp</a>
+            <a href="tel:${esc(phoneDisp)}" class="py-3 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5"><i data-lucide="phone" class="w-4 h-4"></i> ${pref.lang==='en'?'Call':'Telepon'}</a>
           </div>
         </div>
       `);
@@ -594,7 +555,7 @@
     // ==========================================
     async function syncFromCloud() {
       const badge = document.getElementById('cloud-badge');
-      if (!db) { badge.textContent = 'Isi Key'; return; }
+      if (!db) { badge.textContent = 'Key?'; return; }
       try {
         const [cfg, itm, wnt, tx, ksk] = await Promise.all([
           db.from('bh_config').select('*').eq('id', 1).maybeSingle(),
@@ -614,12 +575,12 @@
         refreshUI();
       } catch (err) {
         badge.textContent = 'Error';
-        toast('Error: ' + (err.message || 'Check Supabase'));
+        toast('Error: ' + (err.message || 'Check SQL'));
       }
     }
 
     // ==========================================
-    // ADD ITEM (MODE + GOOGLE MAPS + WIDE ADDRESS + DEPOSIT HIGH VALUE)
+    // ADD ITEM (SAVES owner_id = myUid())
     // ==========================================
     function onPricingModeChange() {
       const mode = document.querySelector('input[name="pricing-mode"]:checked').value;
@@ -641,126 +602,100 @@
       openModal(`
         <form onsubmit="submitItemCloud(event)" class="p-6 space-y-3.5">
           <div class="flex justify-between items-center">
-            <div><h3 class="text-lg font-extrabold">${pref.lang==='en'?'List an Item':'Titip Barang'}</h3><p class="text-xs text-slate-500">Exact address is shown after approval.</p></div>
+            <div><h3 class="text-lg font-extrabold">${t('btnList')}</h3><p class="text-xs text-slate-500">Exact address is shown after approval.</p></div>
             <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
           </div>
-
           <label class="block border-2 border-dashed border-slate-300 rounded-2xl p-3 text-center cursor-pointer">
             <img id="p-img" class="hidden w-full h-36 object-cover rounded-xl mb-1" />
             <div id="p-txt" class="text-xs font-bold text-emerald-700">📷 ${pref.lang==='en'?'Upload Item Photo (Optional)':'Unggah Foto Barang (Opsional)'}</div>
             <input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u => { ui.imgItem=u; const p=document.getElementById('p-img'); p.src=u; p.classList.remove('hidden'); document.getElementById('p-txt').classList.add('hidden'); })" />
           </label>
-
-          <input id="it-title" required placeholder="${pref.lang==='en'?'Item name (e.g. Bosch Drill / Air Fryer)':'Nama barang (misal: Bor Listrik / Tenda)'}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <input id="it-title" required placeholder="${pref.lang==='en'?'Item name':'Nama barang'}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
           <div class="grid grid-cols-2 gap-2">
-            <select id="it-cat" class="px-3 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm">${CATEGORIES.filter(x=>x!=='Semua').map(x=>`<option>${x}</option>`).join('')}</select>
-            <input id="it-days" type="number" min="1" value="3" required class="px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" title="Max days" />
+            <select id="it-cat" class="px-3 py-2.5 rounded-2xl bg-white border text-sm">${CATEGORIES.filter(x=>x!=='Semua').map(x=>`<option value="${x}">${catLabel(x)}</option>`).join('')}</select>
+            <input id="it-days" type="number" min="1" value="3" required class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" title="Max days" />
           </div>
-          <input id="it-reason" required placeholder="${pref.lang==='en'?'Why rarely used / bought by mistake?':'Alasan salah beli / jarang dipakai...'}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm" />
+          <input id="it-reason" required placeholder="${pref.lang==='en'?'Why rarely used / bought by mistake?':'Alasan salah beli / jarang dipakai...'}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
 
-          <!-- MODE PILIHAN -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="p-3.5 rounded-2xl bg-slate-50 border space-y-2.5">
             <label class="text-xs font-extrabold block">Mode</label>
             <div class="grid grid-cols-3 gap-2">
-              ${['Free', 'Thank-you fee', 'Fair price'].map((m, idx) => `
-                <label class="cursor-pointer">
-                  <input type="radio" name="pricing-mode" value="${m}" ${idx===0?'checked':''} onchange="onPricingModeChange()" class="peer hidden" />
-                  <span class="block text-center py-2 px-1 rounded-xl border border-slate-200 bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600">${m}</span>
-                </label>`).join('')}
+              ${['Free', 'Thank-you fee', 'Fair price'].map((m, idx) => `<label class="cursor-pointer"><input type="radio" name="pricing-mode" value="${m}" ${idx===0?'checked':''} onchange="onPricingModeChange()" class="peer hidden" /><span class="block text-center py-2 px-1 rounded-xl border bg-white text-xs font-bold peer-checked:bg-emerald-600 peer-checked:text-white">${m}</span></label>`).join('')}
             </div>
             <div id="fee-box" class="hidden space-y-2 pt-1">
               <input id="it-fee" type="number" min="0" step="1000" value="15000" placeholder="Rp / day" class="w-full px-3 py-2 rounded-xl bg-white border text-sm font-semibold" />
               <div id="fee-hint" class="text-[11px] font-semibold text-emerald-700">Suggested: Rp12.000–30.000 per day</div>
-              <label class="flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer">
-                <input type="checkbox" id="it-donate" class="accent-emerald-600" />
-                <span>Donate my fee to the RT fund</span>
-              </label>
+              <label class="flex items-center gap-2 text-xs font-bold text-amber-900 bg-amber-50 border border-amber-200 px-3 py-2 rounded-xl cursor-pointer"><input type="checkbox" id="it-donate" class="accent-emerald-600" /><span>Donate my fee to the RT fund</span></label>
             </div>
           </div>
 
-          <!-- DEPOSIT ONLY FOR HIGH VALUE ITEMS -->
-          <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
-            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer">
-              <input type="checkbox" id="it-highval" onchange="document.getElementById('dep-wrap').classList.toggle('hidden', !this.checked)" class="accent-emerald-600" />
-              <span>${pref.lang==='en'?'High-value item (enable refundable deposit)':'Barang mahal / bernilai tinggi (aktifkan Deposit)'}</span>
-            </label>
-            <div id="dep-wrap" class="hidden space-y-1">
-              <input id="it-dep" type="number" min="0" step="10000" value="100000" placeholder="Deposit (Rp)" class="w-full px-3 py-2 rounded-xl bg-white border text-sm" />
-              <div class="text-[11px] text-slate-500">100% refundable upon intact return.</div>
-            </div>
+          <div class="p-3.5 rounded-2xl bg-slate-50 border space-y-2">
+            <label class="flex items-center gap-2 text-xs font-bold cursor-pointer"><input type="checkbox" id="it-highval" onchange="document.getElementById('dep-wrap').classList.toggle('hidden', !this.checked)" class="accent-emerald-600" /><span>${pref.lang==='en'?'High-value item (enable refundable deposit)':'Barang mahal / bernilai tinggi (aktifkan Deposit)'}</span></label>
+            <div id="dep-wrap" class="hidden"><input id="it-dep" type="number" min="0" step="10000" value="100000" placeholder="Deposit (Rp)" class="w-full px-3 py-2 rounded-xl bg-white border text-sm" /></div>
           </div>
 
-          <!-- ALAMAT LUAS + GOOGLE MAPS -->
           <div class="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
-            <div class="text-[11px] font-bold text-emerald-900 flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> ${pref.lang==='en'?'Location & Google Maps (Exact address shown after approval)':'Alamat Luas & Google Maps (Alamat persis tampil setelah disetujui)'}</div>
-            <input id="it-zone" list="dl-z" required placeholder="${pref.lang==='en'?'Broad Area / District / City (e.g. Cilandak, South Jakarta)':'Area / Kecamatan / Kota (tampil di kartu, misal: Depok / Blok C)'}" class="w-full px-3 py-2 rounded-xl bg-white border text-sm" /><datalist id="dl-z">${zOpts}</datalist>
-            <textarea id="it-addr" rows="2" required placeholder="${pref.lang==='en'?'Full address (Street, House No., RT/RW, Sub-district, City)':'Alamat lengkap (Jalan, No. Rumah, RT/RW, Kel/Kec, Kota)'}" class="w-full px-3 py-2 rounded-xl bg-white border text-sm"></textarea>
+            <div class="text-[11px] font-bold text-emerald-900">📍 ${pref.lang==='en'?'Location & Google Maps (Exact address shown after approval)':'Alamat Luas & Google Maps (Alamat persis tampil setelah disetujui)'}</div>
+            <input id="it-zone" list="dl-z" required placeholder="${pref.lang==='en'?'Area / District / City (shown on card)':'Area / Kecamatan / Kota (tampil di kartu)'}" class="w-full px-3 py-2 rounded-xl bg-white border text-sm" /><datalist id="dl-z">${zOpts}</datalist>
+            <textarea id="it-addr" rows="2" required placeholder="${pref.lang==='en'?'Full exact address (shown after approval)':'Alamat lengkap (hanya tampil setelah disetujui)'}" class="w-full px-3 py-2 rounded-xl bg-white border text-sm"></textarea>
             <div class="flex gap-2">
-              <input id="it-maps" placeholder="${pref.lang==='en'?'Google Maps link / pin (optional)':'Link Google Maps / koordinat (opsional)'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-xs" />
-              <button type="button" onclick="useMyGPS('it-maps')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold whitespace-nowrap shrink-0">📍 GPS Maps</button>
+              <input id="it-maps" placeholder="${pref.lang==='en'?'Google Maps link / pin (optional)':'Link Google Maps (opsional)'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-xs" />
+              <button type="button" onclick="useMyGPS('it-maps')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold shrink-0">📍 GPS</button>
             </div>
             <select id="it-mp" onchange="document.getElementById('it-mpc').classList.toggle('hidden', this.value!=='__c__')" class="w-full px-3 py-2 rounded-xl bg-white border text-sm">
-              ${mpOpts}<option value="Ketemu di Alamat Pemilik">Ketemu di Alamat Pemilik / Owner's Address</option><option value="__c__" ${(cloud.config.meeting_points||[]).length?'':'selected'}>Ketik Titik Temu Khusus / Custom Meeting Point...</option>
+              ${mpOpts}<option value="Owner's Address">${pref.lang==='en'?"Owner's Address":'Alamat Pemilik'}</option><option value="__c__" ${(cloud.config.meeting_points||[]).length?'':'selected'}>${pref.lang==='en'?'Custom meeting point...':'Titik temu khusus...'}</option>
             </select>
-            <input id="it-mpc" placeholder="Tulis titik temu khusus..." class="${(cloud.config.meeting_points||[]).length?'hidden':''} w-full px-3 py-2 rounded-xl bg-white border text-sm" />
+            <input id="it-mpc" placeholder="${pref.lang==='en'?'Type meeting point...':'Tulis titik temu...'}" class="${(cloud.config.meeting_points||[]).length?'hidden':''} w-full px-3 py-2 rounded-xl bg-white border text-sm" />
           </div>
 
           <div class="grid grid-cols-2 gap-2">
-            <input id="it-own" required value="${esc(defOwner)}" placeholder="${pref.lang==='en'?'Your Name':'Nama Pemilik'}" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
-            <input id="it-ph" required value="${esc(pref.userPhone)}" placeholder="No. WA / HP (08...)" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="it-own" required value="${esc(defOwner)}" placeholder="${pref.lang==='en'?'Your Name':'Nama Anda'}" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="it-ph" required value="${esc(pref.userPhone)}" placeholder="WA / Phone (08...)" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
           </div>
-
-          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md">${pref.lang==='en'?'Publish Item':'Tayangkan Barang'}</button>
+          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm shadow-md">${t('publish')}</button>
         </form>
       `);
     }
 
     async function submitItemCloud(e) {
       e.preventDefault();
-      if (!db) return toast('Tempel SUPABASE_KEY dulu di index.html.');
+      if (!db) return toast('Isi SUPABASE_KEY dulu.');
       const mode = document.querySelector('input[name="pricing-mode"]:checked').value;
       const isHigh = document.getElementById('it-highval').checked;
       const cat = document.getElementById('it-cat').value;
       const mpv = document.getElementById('it-mp').value;
-      const mp = mpv === '__c__' ? (document.getElementById('it-mpc').value.trim() || 'Fleksibel') : mpv;
+      const mp = mpv === '__c__' ? (document.getElementById('it-mpc').value.trim() || 'Flexible') : mpv;
       const own = document.getElementById('it-own').value.trim();
       const ph = document.getElementById('it-ph').value.trim();
       pref.userName = own; pref.userPhone = ph; savePref();
 
-      const fullAddr = packAddr(document.getElementById('it-addr').value.trim(), document.getElementById('it-maps').value.trim());
-
       const { error } = await db.from('bh_items').insert({
-        id: Date.now(),
+        id: Date.now(), owner_id: myUid(),
         title: document.getElementById('it-title').value.trim(),
-        category: cat,
-        reason: document.getElementById('it-reason').value.trim(),
-        pricing_mode: mode,
-        daily_fee: mode === 'Free' ? 0 : (parseInt(document.getElementById('it-fee').value) || 0),
+        category: cat, reason: document.getElementById('it-reason').value.trim(),
+        pricing_mode: mode, daily_fee: mode === 'Free' ? 0 : (parseInt(document.getElementById('it-fee').value) || 0),
         donate_to_rt: mode === 'Free' ? false : document.getElementById('it-donate').checked,
-        is_high_value: isHigh,
-        deposit: isHigh ? (parseInt(document.getElementById('it-dep').value) || 0) : 0,
+        is_high_value: isHigh, deposit: isHigh ? (parseInt(document.getElementById('it-dep').value) || 0) : 0,
         max_days: parseInt(document.getElementById('it-days').value) || 3,
         image: ui.imgItem || fallbackSVG(cat),
         zone: document.getElementById('it-zone').value.trim(),
-        exact_address: fullAddr,
-        meeting_point: mp,
-        owner: own,
-        phone: waNum(ph),
-        is_available: true
+        exact_address: packAddr(document.getElementById('it-addr').value.trim(), document.getElementById('it-maps').value.trim()),
+        meeting_point: mp, owner: own, phone: waNum(ph), is_available: true
       });
-      if (error) return toast('Error: ' + error.message);
+      if (error) return toast('SQL Error: ' + error.message);
       closeModal(); switchTab('explore'); await syncFromCloud();
-      toast(pref.lang === 'en' ? 'Item published live!' : 'Barang tayang di semua perangkat!');
+      toast(pref.lang === 'en' ? 'Item published!' : 'Barang berhasil tayang!');
     }
 
     // ==========================================
-    // RENDER ITEMS (CLICKABLE OWNER PROFILE + PHONE)
+    // RENDER ITEMS (STRICT OWNER CHECK!)
     // ==========================================
     function renderItems() {
       const q = document.getElementById('search-input').value.toLowerCase().trim();
       const m = document.getElementById('mode-filter').value;
-      const z = document.getElementById('zone-filter').value;
+      const z = document.getElementById('zone-filter').value.toLowerCase().trim();
       const grid = document.getElementById('items-grid');
+      const uid = myUid();
 
       if (!cloud.items.length) {
         grid.innerHTML = `<div class="col-span-full surface-card rounded-[28px] p-10 text-center space-y-3"><h3 class="font-extrabold text-lg">${t('emptyItems')}</h3><p class="text-sm text-slate-600">${t('emptyItemsDesc')}</p><button onclick="openAddItemModal()" class="px-5 py-2.5 rounded-full bg-emerald-600 text-white text-sm font-bold">${t('btnFirstItem')}</button></div>`;
@@ -769,29 +704,32 @@
 
       const list = cloud.items.filter(i => {
         const mode = i.pricing_mode || 'Free';
-        const mq = !q || i.title.toLowerCase().includes(q) || (i.zone||'').toLowerCase().includes(q) || (i.owner||'').toLowerCase().includes(q) || mode.toLowerCase().includes(q);
-        return mq && (ui.cat === 'Semua' || i.category === ui.cat) && (m === 'all' || mode === m) && (z === 'all' || i.zone === z);
+        const mq = !q || i.title.toLowerCase().includes(q) || (i.owner||'').toLowerCase().includes(q) || (i.reason||'').toLowerCase().includes(q);
+        const mz = !z || (i.zone||'').toLowerCase().includes(z) || (i.meeting_point||'').toLowerCase().includes(z);
+        return mq && mz && (ui.cat === 'Semua' || i.category === ui.cat) && (m === 'all' || mode === m);
       });
 
       grid.innerHTML = list.map(i => {
         const mode = i.pricing_mode || 'Free';
-        const feeTag = mode === 'Free' ? 'Free' : `${mode} • ${rp(i.daily_fee)}/hr`;
+        const feeTag = mode === 'Free' ? 'Free' : `${mode} • ${rp(i.daily_fee)}${t('perDay')}`;
+        const isMine = i.owner_id && i.owner_id === uid;
         return `
         <article onclick="openItemDetail(${i.id})" class="surface-card rounded-[26px] overflow-hidden card-spring cursor-pointer flex flex-col min-w-0">
           <div class="relative h-44 m-2.5 rounded-[18px] overflow-hidden bg-emerald-50">
             <img src="${i.image || fallbackSVG(i.category)}" alt="" onerror="this.src=fallbackSVG('${esc(i.category)}')" class="w-full h-full object-cover" />
             <div class="absolute top-2 left-2 right-2 flex flex-wrap justify-between gap-1">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-bold shadow-sm ${mode==='Free'?'bg-emerald-600 text-white':'bg-white/95 text-slate-900'}">${feeTag}</span>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${i.is_available?'bg-emerald-50 text-emerald-800':'bg-amber-100 text-amber-900'}">${i.is_available?'● Tersedia':'Dipinjam'}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold ${i.is_available?'bg-emerald-50 text-emerald-800':'bg-amber-100 text-amber-900'}">${i.is_available ? t('avail') : t('borrowed')}</span>
             </div>
             <div class="absolute bottom-2 left-2 right-2 flex flex-wrap gap-1.5">
               <span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-white text-[11px] font-semibold truncate max-w-full">${esc(i.zone)}</span>
-              ${i.donate_to_rt ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">💛 Kas RT</span>` : ''}
+              ${isMine ? `<span class="px-2 py-0.5 rounded-full bg-sky-500 text-white text-[10px] font-extrabold">${t('myListing')}</span>` : ''}
+              ${i.donate_to_rt ? `<span class="px-2 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[10px] font-extrabold">💛 RT Fund</span>` : ''}
             </div>
           </div>
           <div class="px-4 pb-4 pt-1 flex-1 flex flex-col justify-between gap-2.5 min-w-0">
             <div class="min-w-0">
-              <div class="flex justify-between text-xs text-slate-500 gap-2"><span class="font-bold text-emerald-700 truncate">${esc(i.category)}</span><span class="shrink-0">${i.deposit > 0 ? 'Deposit ' + rp(i.deposit) : 'No Deposit'}</span></div>
+              <div class="flex justify-between text-xs text-slate-500 gap-2"><span class="font-bold text-emerald-700 truncate">${esc(catLabel(i.category))}</span><span class="shrink-0">${i.deposit > 0 ? 'Deposit ' + rp(i.deposit) : t('noDep')}</span></div>
               <h3 class="font-extrabold text-base mt-0.5 line-clamp-2 break-words">${esc(i.title)}</h3>
               <p class="text-xs text-slate-600 mt-1.5 bg-slate-50 rounded-xl p-2 line-clamp-2 break-words">${esc(i.reason)}</p>
             </div>
@@ -801,156 +739,158 @@
                 <div class="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-700"><i data-lucide="badge-check" class="w-3.5 h-3.5 shrink-0"></i> Verified Neighbor</div>
               </button>
               <button type="button" onclick="openOwnerProfile(${i.id}, event)" class="px-2.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold shrink-0 flex items-center gap-1">
-                <i data-lucide="phone" class="w-3 h-3"></i> ${pref.lang==='en'?'Contact':'Kontak'}
+                <i data-lucide="phone" class="w-3 h-3"></i> ${t('contact')}
               </button>
             </div>
           </div>
         </article>`;
-      }).join('') || '<div class="col-span-full text-center text-sm text-slate-500 p-8">No matching items.</div>';
+      }).join('') || `<div class="col-span-full text-center text-sm text-slate-500 p-8">${pref.lang==='en'?'No matching items in this area.':'Tidak ada barang yang cocok di area ini.'}</div>`;
       lucide.createIcons();
     }
 
     function openItemDetail(id) {
       const i = cloud.items.find(x => x.id === id);
       if (!i) return;
+      const isMine = i.owner_id && i.owner_id === myUid();
       const mode = i.pricing_mode || 'Free';
       const today = new Date().toISOString().split('T')[0];
       const end = new Date(); end.setDate(end.getDate() + (i.max_days || 3));
-      const mps = [...new Set([i.meeting_point, ...(cloud.config.meeting_points||[]).map(m=>m.name), 'Ketemu di Alamat Pemilik'].filter(Boolean))];
-      const areaMapsLink = makeMapsLink(i.zone);
+      const mps = [...new Set([i.meeting_point, ...(cloud.config.meeting_points||[]).map(m=>m.name), pref.lang==='en'?"Owner's Address":'Alamat Pemilik'].filter(Boolean))];
 
       openModal(`
         <div class="relative p-3 pb-0">
           <img src="${i.image || fallbackSVG(i.category)}" class="w-full h-48 object-cover rounded-[22px]" />
           <button onclick="closeModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button>
-          <button onclick="deleteItemCloud(${i.id})" class="absolute top-5 left-5 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">Hapus</button>
+          ${isMine ? `<button onclick="deleteItemCloud(${i.id})" class="absolute top-5 left-5 px-3 py-1 rounded-full bg-rose-600 text-white text-xs font-bold">${t('del')}</button>` : ''}
         </div>
         <div class="p-5 space-y-3.5">
           <div class="flex flex-wrap gap-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">${mode}${i.daily_fee ? ' • ' + rp(i.daily_fee) + '/day' : ''}</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-xs font-bold">${mode}${i.daily_fee ? ' • ' + rp(i.daily_fee) + t('perDay') : ''}</span>
             ${i.donate_to_rt ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-xs font-bold">💛 Donate to RT fund</span>` : ''}
             ${i.deposit > 0 ? `<span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-xs font-bold">Deposit ${rp(i.deposit)}</span>` : ''}
           </div>
           <h2 class="text-xl font-extrabold break-words">${esc(i.title)}</h2>
-
-          <!-- Owner Contact Bar -->
-          <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="p-3 rounded-2xl bg-slate-50 border flex flex-wrap items-center justify-between gap-2 text-xs">
             <div>
-              <div class="font-extrabold text-slate-900 flex items-center gap-1.5">
-                ${esc(i.owner)}
-                <span class="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold"><i data-lucide="badge-check" class="w-3 h-3"></i> Verified Neighbor</span>
-              </div>
-              <div class="text-slate-600 font-semibold mt-0.5">📞 ${esc(formatPhoneDisplay(i.phone))}</div>
+              <div class="font-extrabold flex items-center gap-1.5">${esc(i.owner)} <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px]">Verified Neighbor</span></div>
+              <div class="text-slate-600 font-semibold mt-0.5">📞 ${esc(formatPhone(i.phone))}</div>
             </div>
-            <button type="button" onclick="openOwnerProfile(${i.id})" class="px-3 py-1.5 rounded-full bg-slate-900 text-white font-bold text-[11px]">${t('contactOwner')}</button>
+            <button type="button" onclick="openOwnerProfile(${i.id})" class="px-3 py-1.5 rounded-full bg-slate-900 text-white font-bold text-[11px]">${t('contact')}</button>
           </div>
-
           <p class="text-sm text-slate-600 bg-slate-50 p-3 rounded-2xl">"${esc(i.reason)}"</p>
-
-          <!-- Privacy + Area Google Maps -->
           <div class="text-xs bg-emerald-50 border border-emerald-200 rounded-2xl p-3 text-emerald-950 flex flex-wrap items-center justify-between gap-2">
             <div>Area: <strong>${esc(i.zone)}</strong><br><strong>Exact address is shown after approval.</strong></div>
-            <a href="${areaMapsLink}" target="_blank" class="px-3 py-1.5 rounded-full bg-white border border-emerald-300 text-emerald-800 font-bold text-[11px] flex items-center gap-1 shrink-0">
-              <i data-lucide="map" class="w-3.5 h-3.5"></i> Cek Area di Maps
-            </a>
+            <a href="${makeMapsLink(i.zone)}" target="_blank" class="px-3 py-1.5 rounded-full bg-white border border-emerald-300 text-emerald-800 font-bold text-[11px] flex items-center gap-1 shrink-0"><i data-lucide="map" class="w-3.5 h-3.5"></i> ${t('checkMaps')}</a>
           </div>
-
-          <form onsubmit="submitBorrowCloud(event, ${i.id})" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2">
-              <input type="date" id="bs" value="${today}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border text-sm" />
-              <input type="date" id="be" value="${end.toISOString().split('T')[0]}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border text-sm" />
-            </div>
-            <select id="bmp" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm">
-              ${mps.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}
-            </select>
-            <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-md">${pref.lang==='en'?'Request to Borrow':'Ajukan Pinjam'}</button>
-          </form>
+          ${isMine ? `<div class="p-3 rounded-2xl bg-sky-50 border border-sky-200 text-xs font-bold text-sky-900 text-center">${pref.lang==='en'?'This is your own listing. Only your account can delete or approve requests for it.':'Ini adalah barang milikmu. Hanya akunmu yang dapat menghapus atau menyetujui permintaan pinjamnya.'}</div>` : `
+            <form onsubmit="submitBorrowCloud(event, ${i.id})" class="space-y-3">
+              <div class="grid grid-cols-2 gap-2">
+                <input type="date" id="bs" value="${today}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border text-sm" />
+                <input type="date" id="be" value="${end.toISOString().split('T')[0]}" min="${today}" required class="px-3 py-2 rounded-xl bg-white border text-sm" />
+              </div>
+              <select id="bmp" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm">${mps.map(m => `<option value="${esc(m)}">${esc(m)}</option>`).join('')}</select>
+              <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white text-sm font-bold shadow-md">${pref.lang==='en'?'Request to Borrow':'Ajukan Pinjam'}</button>
+            </form>`}
         </div>
       `);
     }
 
     async function deleteItemCloud(id) {
-      if (!confirm('Hapus barang ini?')) return;
-      await db.from('bh_items').delete().eq('id', id);
-      closeModal(); await syncFromCloud(); toast('Barang dihapus.');
+      const i = cloud.items.find(x => x.id === id);
+      if (!i || i.owner_id !== myUid()) return toast(pref.lang === 'en' ? 'Only the owner can delete this item.' : 'Hanya pemilik asli yang bisa menghapus barang ini.');
+      if (!confirm(pref.lang === 'en' ? 'Delete your item?' : 'Hapus barang milikmu ini?')) return;
+      await db.from('bh_items').delete().eq('id', id).eq('owner_id', myUid());
+      closeModal(); await syncFromCloud(); toast(pref.lang === 'en' ? 'Item deleted.' : 'Barang dihapus.');
     }
 
     async function submitBorrowCloud(e, itemId) {
       e.preventDefault();
       const i = cloud.items.find(x => x.id === itemId);
+      const bName = authUser?.user_metadata?.full_name || pref.userName || 'Neighbor';
       await db.from('bh_transactions').insert({
-        id: Date.now(), item_id: i.id, item_title: i.title, item_image: i.image, category: i.category,
+        id: Date.now(), item_id: i.id, owner_id: i.owner_id || '', borrower_id: myUid(), borrower_name: bName,
+        item_title: i.title, item_image: i.image, category: i.category,
         owner: i.owner, phone: i.phone, zone: i.zone, exact_address: i.exact_address,
         meeting_point: document.getElementById('bmp').value,
         pass_code: 'NL-' + Math.floor(1000 + Math.random()*9000), deposit: i.deposit,
         start_date: document.getElementById('bs').value, end_date: document.getElementById('be').value,
         status: 'Permintaan', before_photo: i.image, after_photo: i.image, badges_given: []
       });
-      closeModal(); switchTab('activity'); await syncFromCloud(); toast('Request terkirim!');
+      closeModal(); switchTab('activity'); await syncFromCloud(); toast(pref.lang === 'en' ? 'Borrow request sent!' : 'Permintaan pinjam terkirim!');
     }
 
     // ==========================================
-    // REQUESTS & GOOGLE MAPS UNLOCK AFTER APPROVAL
+    // REQUESTS TAB (ISOLATED BY ACCOUNT ROLE!)
     // ==========================================
+    function getMyTransactions() {
+      const uid = myUid();
+      return cloud.transactions.filter(tx => {
+        if (!tx.owner_id && !tx.borrower_id) return true; // legacy rows before update
+        return tx.owner_id === uid || tx.borrower_id === uid;
+      });
+    }
+
     function renderTransactions() {
       const box = document.getElementById('transactions-list');
-      if (!cloud.transactions.length) { box.innerHTML = '<div class="surface-card rounded-[28px] p-10 text-center text-sm text-slate-500">Belum ada permintaan pinjam.</div>'; return; }
+      const myTxs = getMyTransactions();
+      const uid = myUid();
+      if (!myTxs.length) { box.innerHTML = `<div class="surface-card rounded-[28px] p-10 text-center text-sm text-slate-500">${t('emptyTx')}</div>`; return; }
+
       const steps = ['Permintaan', 'Disetujui', 'Diambil', 'Dikembalikan'];
-      box.innerHTML = cloud.transactions.map(tx => {
+      box.innerHTML = myTxs.map(tx => {
         const idx = steps.indexOf(tx.status);
+        const isOwner = !tx.owner_id || tx.owner_id === uid;
         const loc = unpackAddr(tx.exact_address);
         const mapsUrl = makeMapsLink(loc.mapsUrl || loc.address);
         return `
           <div class="surface-card rounded-[26px] p-5 space-y-3.5">
             <div class="flex flex-wrap justify-between gap-2">
               <div class="min-w-0">
-                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">${tx.status}</span>
-                <span class="text-xs text-slate-500 ml-2">${tx.start_date} → ${tx.end_date}</span>
-                <h3 class="font-extrabold text-lg mt-1 break-words">${esc(tx.item_title)}</h3>
-                <p class="text-xs text-slate-600">Pemilik: <strong>${esc(tx.owner)}</strong> (📞 ${esc(formatPhoneDisplay(tx.phone))}) • Titik Temu: <strong>${esc(tx.meeting_point)}</strong></p>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">${statusLabel(tx.status)}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold ml-1 ${isOwner?'bg-sky-100 text-sky-900':'bg-amber-100 text-amber-900'}">${isOwner ? t('incoming') : t('myReq')}</span>
+                <h3 class="font-extrabold text-lg mt-1.5 break-words">${esc(tx.item_title)}</h3>
+                <p class="text-xs text-slate-600">${tx.start_date} → ${tx.end_date} • ${pref.lang==='en'?'Owner':'Pemilik'}: <strong>${esc(tx.owner)}</strong>${tx.borrower_name ? ` • ${pref.lang==='en'?'Borrower':'Peminjam'}: <strong>${esc(tx.borrower_name)}</strong>` : ''}</p>
               </div>
-              ${tx.phone ? `<a href="https://wa.me/${tx.phone}?text=${encodeURIComponent('Halo '+tx.owner+', pengingat NeighborLend untuk '+tx.item_title)}" target="_blank" class="surface-pill px-3 py-1.5 rounded-full text-xs font-bold self-start shrink-0">Chat WA</a>` : ''}
+              ${tx.phone ? `<a href="https://wa.me/${tx.phone}?text=${encodeURIComponent('NeighborLend: '+tx.item_title)}" target="_blank" class="surface-pill px-3 py-1.5 rounded-full text-xs font-bold self-start shrink-0">WhatsApp</a>` : ''}
             </div>
-            <div class="grid grid-cols-4 gap-2">${steps.map((s,i)=>`<div><div class="h-1.5 rounded-full ${i<=idx?'bg-emerald-600':'bg-slate-200'}"></div><div class="text-[10px] font-bold mt-1 truncate ${i<=idx?'text-emerald-800':'text-slate-400'}">${i+1}. ${s}</div></div>`).join('')}</div>
+            <div class="grid grid-cols-4 gap-2">${steps.map((s,i)=>`<div><div class="h-1.5 rounded-full ${i<=idx?'bg-emerald-600':'bg-slate-200'}"></div><div class="text-[10px] font-bold mt-1 truncate ${i<=idx?'text-emerald-800':'text-slate-400'}">${i+1}. ${statusLabel(s)}</div></div>`).join('')}</div>
             ${idx >= 1 ? `
               <div class="surface-hero rounded-2xl p-4 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                 <div class="space-y-1">
                   <div class="text-emerald-300 font-bold">NEIGHBORLEND PASS • ${tx.pass_code}</div>
-                  <div>Alamat Terbuka: <strong class="text-white">${esc(loc.address)}</strong></div>
-                  <div class="text-amber-200">Titik Temu: ${esc(tx.meeting_point)}</div>
+                  <div>${pref.lang==='en'?'Exact Address':'Alamat Terbuka'}: <strong class="text-white">${esc(loc.text)}</strong></div>
+                  <div class="text-amber-200">${pref.lang==='en'?'Meeting Point':'Titik Temu'}: ${esc(tx.meeting_point)}</div>
                 </div>
-                <a href="${mapsUrl}" target="_blank" class="px-3.5 py-2 rounded-full bg-white text-slate-900 font-bold text-xs flex items-center gap-1.5 self-start sm:self-center shrink-0">
-                  <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i> Buka Google Maps
-                </a>
+                <a href="${mapsUrl}" target="_blank" class="px-3.5 py-2 rounded-full bg-white text-slate-900 font-bold text-xs flex items-center gap-1.5 self-start sm:self-center shrink-0"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i> ${t('openMaps')}</a>
               </div>` : `<div class="bg-slate-50 rounded-xl p-2.5 text-xs text-slate-600">🔒 Area ${esc(tx.zone)} • <strong>Exact address is shown after approval.</strong></div>`}
             <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-200/60">
-              ${tx.status==='Permintaan' ? `<button onclick="updateTx(${tx.id},'Disetujui')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold">Setujui & Buka Alamat/Maps ✓</button>` : ''}
-              ${tx.status==='Disetujui' ? `<button onclick="openBeforeModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Ambil & Foto Kondisi Awal</button>` : ''}
-              ${tx.status==='Diambil' ? `<button onclick="openReturnModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">Kembalikan & Foto Akhir</button>` : ''}
-              ${tx.status==='Dikembalikan' ? `<span class="text-xs font-bold text-emerald-800">✓ Selesai dikembalikan</span>` : ''}
+              ${tx.status==='Permintaan' ? (isOwner ? `<button onclick="updateTx(${tx.id},'Disetujui')" class="px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold">${t('approveBtn')}</button>` : `<span class="text-xs text-slate-500 font-semibold">${t('waitOwner')}</span>`) : ''}
+              ${tx.status==='Disetujui' ? `<button onclick="openBeforeModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">${t('pickupBtn')}</button>` : ''}
+              ${tx.status==='Diambil' ? `<button onclick="openReturnModal(${tx.id})" class="px-4 py-2 rounded-full bg-emerald-600 text-white text-xs font-bold">${t('returnBtn')}</button>` : ''}
+              ${tx.status==='Dikembalikan' ? `<span class="text-xs font-bold text-emerald-800">${t('doneText')}</span>` : ''}
             </div>
           </div>`;
       }).join('');
       lucide.createIcons();
     }
 
-    async function updateTx(id, status) { await db.from('bh_transactions').update({ status }).eq('id', id); await syncFromCloud(); toast('Status: ' + status); }
+    async function updateTx(id, status) { await db.from('bh_transactions').update({ status }).eq('id', id); await syncFromCloud(); toast(statusLabel(status)); }
     function openBeforeModal(id) {
       const tx = cloud.transactions.find(x => x.id === id); ui.imgBefore = tx.before_photo;
-      openModal(`<div class="p-6 space-y-4"><h3 class="text-lg font-extrabold">Foto Kondisi Awal</h3><label class="block border-2 border-dashed rounded-2xl p-3 text-center cursor-pointer"><img id="pb" src="${tx.before_photo}" class="w-full h-44 object-cover rounded-xl mb-2" /><span class="text-xs font-bold text-emerald-700">Unggah Foto Kondisi Awal</span><input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgBefore=u;document.getElementById('pb').src=u;})" /></label><button onclick="confirmPickupCloud(${id})" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Konfirmasi Diambil</button></div>`);
+      openModal(`<div class="p-6 space-y-4"><h3 class="text-lg font-extrabold">${t('pickupBtn')}</h3><label class="block border-2 border-dashed rounded-2xl p-3 text-center cursor-pointer"><img id="pb" src="${tx.before_photo}" class="w-full h-44 object-cover rounded-xl mb-2" /><span class="text-xs font-bold text-emerald-700">${pref.lang==='en'?'Upload Initial Condition Photo':'Unggah Foto Kondisi Awal'}</span><input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgBefore=u;document.getElementById('pb').src=u;})" /></label><button onclick="confirmPickupCloud(${id})" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">OK</button></div>`);
     }
     async function confirmPickupCloud(id) {
       const tx = cloud.transactions.find(x => x.id === id);
       await db.from('bh_transactions').update({ status: 'Diambil', before_photo: ui.imgBefore }).eq('id', id);
       if (tx.item_id) await db.from('bh_items').update({ is_available: false }).eq('id', tx.item_id);
-      closeModal(); await syncFromCloud(); toast('Barang diambil!');
+      closeModal(); await syncFromCloud(); toast(statusLabel('Diambil'));
     }
     function openReturnModal(id) {
       const tx = cloud.transactions.find(x => x.id === id); ui.imgAfter = tx.after_photo || tx.before_photo;
       openModal(`
         <form onsubmit="confirmReturnCloud(event,${id})" class="p-6 space-y-4">
-          <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">Before–After Slider</h3><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Manual Check (AI Planned)</span></div>
-          <label class="block text-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer">📷 Unggah Foto Kondisi Akhir<input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgAfter=u;document.getElementById('ba-a').src=u;})" /></label>
+          <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">Before–After Slider</h3><span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[10px] font-bold">Manual (AI Planned)</span></div>
+          <label class="block text-center py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 cursor-pointer">📷 ${pref.lang==='en'?'Upload Return Condition Photo':'Unggah Foto Kondisi Akhir'}<input type="file" accept="image/*" class="hidden" onchange="compressPhoto(this.files[0], u=>{ui.imgAfter=u;document.getElementById('ba-a').src=u;})" /></label>
           <div class="ba-container relative h-52 rounded-2xl overflow-hidden border select-none bg-slate-900" id="ba-box" style="--pos:50%;">
             <img id="ba-a" src="${ui.imgAfter}" class="absolute inset-0 w-full h-full object-cover" />
             <span class="absolute top-2 right-2 z-10 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold">AFTER</span>
@@ -958,7 +898,7 @@
             <div class="ba-divider absolute inset-y-0 w-0.5 bg-white z-10 pointer-events-none"><div class="w-8 h-8 rounded-full bg-white border-2 border-emerald-500 absolute top-1/2 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center">↔</div></div>
             <input type="range" min="0" max="100" value="50" oninput="document.getElementById('ba-box').style.setProperty('--pos',this.value+'%')" class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-20" />
           </div>
-          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Konfirmasi Kembali</button>
+          <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">${pref.lang==='en'?'Confirm Return':'Konfirmasi Kembali'}</button>
         </form>
       `);
     }
@@ -968,31 +908,53 @@
       await db.from('bh_transactions').update({ status: 'Dikembalikan', after_photo: ui.imgAfter }).eq('id', id);
       if (tx.item_id) await db.from('bh_items').update({ is_available: true }).eq('id', tx.item_id);
       await db.from('bh_config').update({ impact_borrowed: (cloud.config.impact_borrowed||0)+1, impact_saved: (cloud.config.impact_saved||0)+200000 }).eq('id', 1);
-      closeModal(); await syncFromCloud(); toast('Selesai dikembalikan!');
+      closeModal(); await syncFromCloud(); toast(t('doneText'));
     }
 
     // ==========================================
-    // WANTED BOARD (REAL CALENDAR DATE + DAY + TIME!)
+    // WANTED BOARD (CALENDAR + GOOGLE MAPS + OWNERSHIP)
     // ==========================================
     function renderWanted() {
-      ['all','hari-ini','minggu-ini'].forEach(u => { const e = document.getElementById('urg-'+u); if(e) e.className = `px-3 py-1 rounded-full text-xs font-bold ${ui.urg===u?'bg-slate-900 text-white':'surface-pill text-slate-700'}`; });
+      const urgMap = { all: t('urgAll'), 'hari-ini': t('urgToday'), 'minggu-ini': t('urgSched') };
+      Object.entries(urgMap).forEach(([u, lbl]) => {
+        const e = document.getElementById('urg-' + u);
+        if (e) { e.textContent = lbl; e.className = `px-3 py-1 rounded-full text-xs font-bold ${ui.urg===u?'bg-slate-900 text-white':'surface-pill text-slate-700'}`; }
+      });
+      const uid = myUid();
       const list = cloud.wanted.filter(w => ui.urg === 'all' || w.urgency === ui.urg);
-      document.getElementById('wanted-list').innerHTML = list.length ? list.map(w => `
+      document.getElementById('wanted-list').innerHTML = list.length ? list.map(w => {
+        const mp = unpackAddr(w.meeting_point);
+        const mapsUrl = makeMapsLink(mp.mapsUrl || mp.text);
+        const isMine = w.requester_id && w.requester_id === uid;
+        return `
         <div class="surface-card rounded-[24px] p-5 flex flex-col justify-between gap-3">
           <div class="space-y-1.5">
-            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${w.urgency==='hari-ini'?'bg-rose-100 text-rose-800':'bg-amber-100 text-amber-900'}">
-              <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i> ${esc(w.needed_when)}
+            <div class="flex items-center justify-between gap-2">
+              <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold ${w.urgency==='hari-ini'?'bg-rose-100 text-rose-800':'bg-amber-100 text-amber-900'}">
+                <i data-lucide="calendar-clock" class="w-3.5 h-3.5 shrink-0"></i> ${esc(w.needed_when)}
+              </div>
+              ${isMine ? `<button onclick="deleteWantedCloud(${w.id})" class="text-xs font-bold text-rose-600 hover:underline">${t('del')}</button>` : ''}
             </div>
             <h3 class="font-extrabold text-lg">${esc(w.item)}</h3>
             <p class="text-sm text-slate-600">"${esc(w.reason)}"</p>
-            ${w.meeting_point ? `<div class="text-xs text-emerald-800 font-semibold">📍 ${esc(w.meeting_point)}</div>` : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-emerald-50/70 border border-emerald-200 rounded-xl px-3 py-2 text-xs">
+              <span class="text-emerald-900 font-semibold truncate">📍 ${esc(mp.text || 'Flexible')}</span>
+              <a href="${mapsUrl}" target="_blank" class="px-2.5 py-1 rounded-full bg-white border border-emerald-300 text-emerald-800 font-bold text-[11px] flex items-center gap-1 shrink-0"><i data-lucide="map" class="w-3 h-3"></i> Maps</a>
+            </div>
           </div>
           <div class="pt-3 border-t border-slate-200/60 flex flex-wrap justify-between items-center gap-2 text-xs">
-            <div><strong>${esc(w.requester)}</strong><div class="text-slate-500">📞 ${esc(formatPhoneDisplay(w.phone))}</div></div>
-            <a href="https://wa.me/${w.phone}?text=${encodeURIComponent('Halo '+w.requester+', saya punya '+w.item+' yang dicari di NeighborLend!')}" target="_blank" class="px-3.5 py-2 rounded-full bg-emerald-600 text-white font-bold">Tawarkan via WA</a>
+            <div><strong>${esc(w.requester)}</strong><div class="text-slate-500">📞 ${esc(formatPhone(w.phone))}</div></div>
+            <a href="https://wa.me/${w.phone}?text=${encodeURIComponent('Hi '+w.requester+', I have '+w.item+' on NeighborLend!')}" target="_blank" class="px-3.5 py-2 rounded-full bg-emerald-600 text-white font-bold">${t('offerWa')}</a>
           </div>
-        </div>`).join('') : '<div class="col-span-full surface-card rounded-[24px] p-8 text-center text-sm text-slate-500">Belum ada permintaan di Papan Dicari.</div>';
+        </div>`;
+      }).join('') : `<div class="col-span-full surface-card rounded-[24px] p-8 text-center text-sm text-slate-500">${t('emptyWanted')}</div>`;
       lucide.createIcons();
+    }
+
+    async function deleteWantedCloud(id) {
+      if (!confirm(pref.lang === 'en' ? 'Delete your request?' : 'Hapus permintaanmu ini?')) return;
+      await db.from('bh_wanted').delete().eq('id', id).eq('requester_id', myUid());
+      await syncFromCloud(); toast(pref.lang === 'en' ? 'Request deleted.' : 'Permintaan dihapus.');
     }
 
     function openWantedModal() {
@@ -1004,20 +966,27 @@
           <div class="flex justify-between items-center"><h3 class="text-lg font-extrabold">${t('btnPostWanted')}</h3><button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
           <input id="wi" required placeholder="${pref.lang==='en'?'Item needed':'Barang yang dicari'}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
           <div class="p-3 rounded-2xl bg-slate-50 border space-y-2">
-            <label class="text-xs font-extrabold text-slate-800 block">📅 ${pref.lang==='en'?'Select Date, Day & Time Needed':'Pilih Tanggal, Hari & Jam Dibutuhkan'}</label>
+            <label class="text-xs font-extrabold block">📅 ${pref.lang==='en'?'Select Date, Day & Time Needed':'Pilih Tanggal, Hari & Jam Dibutuhkan'}</label>
             <div class="grid grid-cols-2 gap-2">
-              <div><span class="text-[10px] font-bold text-slate-500 block mb-0.5">${pref.lang==='en'?'Calendar Date':'Tanggal'}</span><input type="date" id="w-date" value="${today}" min="${today}" required oninput="updateWantedPreview()" class="w-full px-3 py-2 rounded-xl bg-white border text-sm font-semibold" /></div>
-              <div><span class="text-[10px] font-bold text-slate-500 block mb-0.5">${pref.lang==='en'?'Time':'Jam'}</span><input type="time" id="w-time" value="${defTime}" required oninput="updateWantedPreview()" class="w-full px-3 py-2 rounded-xl bg-white border text-sm font-semibold" /></div>
+              <input type="date" id="w-date" value="${today}" min="${today}" required oninput="updateWantedPreview()" class="px-3 py-2 rounded-xl bg-white border text-sm font-semibold" />
+              <input type="time" id="w-time" value="${defTime}" required oninput="updateWantedPreview()" class="px-3 py-2 rounded-xl bg-white border text-sm font-semibold" />
             </div>
             <div id="w-date-preview" class="text-xs font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-1.5 rounded-xl"></div>
           </div>
           <input id="wr" required placeholder="${pref.lang==='en'?'Short reason / purpose':'Keperluan singkat'}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
-          <input id="wmp" placeholder="${pref.lang==='en'?'Preferred area / meeting point':'Area / titik temu yang diinginkan'}" class="w-full px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
-          <div class="grid grid-cols-2 gap-2">
-            <input id="wn" required value="${esc(authUser?.user_metadata?.full_name||pref.userName)}" placeholder="Nama" class="px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
-            <input id="wp" required value="${esc(pref.userPhone)}" placeholder="No. WA (08...)" class="px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
+          <div class="p-3 rounded-2xl bg-emerald-50/60 border border-emerald-200 space-y-2">
+            <label class="text-xs font-bold text-emerald-900 block">📍 ${pref.lang==='en'?'Meeting Point & Google Maps Pin':'Titik Temu & Pin Google Maps'}</label>
+            <input id="wmp" required placeholder="${pref.lang==='en'?'Meeting point / area (e.g. Main Gate / Mall Lobby)':'Titik temu / area (misal: Pos Satpam / Gerbang Utama)'}" class="w-full px-3 py-2 rounded-xl bg-white border text-sm" />
+            <div class="flex gap-2">
+              <input id="wmaps" placeholder="${pref.lang==='en'?'Google Maps link (optional)':'Link Google Maps (opsional)'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-xs" />
+              <button type="button" onclick="useMyGPS('wmaps')" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-[11px] font-bold shrink-0">📍 GPS</button>
+            </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-full bg-slate-900 text-white font-bold text-sm">Publikasikan</button>
+          <div class="grid grid-cols-2 gap-2">
+            <input id="wn" required value="${esc(authUser?.user_metadata?.full_name||pref.userName)}" placeholder="${pref.lang==='en'?'Your Name':'Nama Anda'}" class="px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
+            <input id="wp" required value="${esc(pref.userPhone)}" placeholder="WA / Phone (08...)" class="px-3.5 py-2.5 rounded-xl bg-white border text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-slate-900 text-white font-bold text-sm">${t('publish')}</button>
         </form>
       `);
       updateWantedPreview();
@@ -1035,19 +1004,22 @@
       const d = document.getElementById('w-date').value;
       const tm = document.getElementById('w-time').value;
       const today = new Date().toISOString().split('T')[0];
-      const human = formatDateTimeHuman(d, tm);
+      const mpPacked = packAddr(document.getElementById('wmp').value.trim(), document.getElementById('wmaps').value.trim());
       await db.from('bh_wanted').insert({
-        id: Date.now(), item: document.getElementById('wi').value.trim(),
+        id: Date.now(), requester_id: myUid(),
+        item: document.getElementById('wi').value.trim(),
         urgency: d === today ? 'hari-ini' : 'minggu-ini',
-        needed_when: human, reason: document.getElementById('wr').value.trim(),
-        meeting_point: document.getElementById('wmp').value.trim() || 'Fleksibel',
-        requester: document.getElementById('wn').value.trim(), phone: waNum(document.getElementById('wp').value)
+        needed_when: formatDateTimeHuman(d, tm),
+        reason: document.getElementById('wr').value.trim(),
+        meeting_point: mpPacked,
+        requester: document.getElementById('wn').value.trim(),
+        phone: waNum(document.getElementById('wp').value)
       });
-      closeModal(); switchTab('wanted'); await syncFromCloud(); toast('Permintaan tayang!');
+      closeModal(); switchTab('wanted'); await syncFromCloud(); toast(pref.lang === 'en' ? 'Request published!' : 'Permintaan tayang!');
     }
 
     // ==========================================
-    // SETUP WILAYAH LUAS + GOOGLE MAPS, KIOSK, THEME
+    // SETUP, KIOSK, THEME, REFRESH
     // ==========================================
     let tempZ = [], tempM = [];
     function openSetupModal() {
@@ -1055,43 +1027,43 @@
       openModal(`
         <div class="p-6 space-y-3.5">
           <div class="flex justify-between"><h3 class="text-lg font-extrabold">${t('btnLocation')}</h3><button onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div>
-          <input id="cfg-name" value="${esc(c.community_name)}" placeholder="Nama Wilayah / Kecamatan / Kota / Kompleks" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+          <input id="cfg-name" value="${esc(c.community_name)}" placeholder="${pref.lang==='en'?'Community / District / City Name':'Nama Wilayah / Kompleks / Kota'}" class="w-full px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
           <div class="flex gap-2">
-            <input id="cfg-addr" value="${esc(c.community_address)}" placeholder="Alamat wilayah atau Link Google Maps pusat wilayah" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="cfg-addr" value="${esc(c.community_address)}" placeholder="${pref.lang==='en'?'General address or Google Maps link':'Alamat umum atau link Google Maps'}" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
             <button type="button" onclick="useMyGPS('cfg-addr')" class="px-3 py-2 rounded-2xl bg-slate-900 text-white text-xs font-bold shrink-0">📍 GPS</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <input id="cfg-user" value="${esc(authUser?.user_metadata?.full_name || pref.userName)}" placeholder="Nama Profil Anda" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
-            <input id="cfg-phone" value="${esc(pref.userPhone)}" placeholder="No. WA Anda (08...)" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="cfg-user" value="${esc(authUser?.user_metadata?.full_name || pref.userName)}" placeholder="${pref.lang==='en'?'Your Name':'Nama Anda'}" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
+            <input id="cfg-phone" value="${esc(pref.userPhone)}" placeholder="WA / Phone (08...)" class="px-3.5 py-2.5 rounded-2xl bg-white border text-sm" />
           </div>
-          <div class="flex gap-2"><input id="in-z" placeholder="Tambah Area / Kelurahan / Blok" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-sm" /><button type="button" onclick="const v=document.getElementById('in-z').value.trim();if(v&&!tempZ.includes(v))tempZ.push(v);document.getElementById('in-z').value='';drawSL()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+</button></div>
+          <div class="flex gap-2"><input id="in-z" placeholder="${pref.lang==='en'?'Add Area / District':'Tambah Area / Blok'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-sm" /><button type="button" onclick="const v=document.getElementById('in-z').value.trim();if(v&&!tempZ.includes(v))tempZ.push(v);document.getElementById('in-z').value='';drawSL()" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+</button></div>
           <div id="sz" class="flex flex-wrap gap-1.5"></div>
-          <div class="flex gap-2"><input id="in-m" placeholder="Tambah Titik Temu (Pos / Taman / Mall)" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-sm" /><button type="button" onclick="const v=document.getElementById('in-m').value.trim();if(v)tempM.push({name:v,note:''});document.getElementById('in-m').value='';drawSL()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">+</button></div>
+          <div class="flex gap-2"><input id="in-m" placeholder="${pref.lang==='en'?'Add Meeting Point':'Tambah Titik Temu'}" class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-white border text-sm" /><button type="button" onclick="const v=document.getElementById('in-m').value.trim();if(v)tempM.push({name:v,note:''});document.getElementById('in-m').value='';drawSL()" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">+</button></div>
           <div id="sm" class="space-y-1"></div>
-          <button onclick="saveSetupCloud()" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Simpan ke Cloud</button>
+          <button onclick="saveSetupCloud()" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">${pref.lang==='en'?'Save to Cloud':'Simpan ke Cloud'}</button>
         </div>
       `);
       drawSL();
     }
     function drawSL() {
       document.getElementById('sz').innerHTML = tempZ.map((z,i)=>`<span class="px-2.5 py-1 rounded-full bg-emerald-50 border text-xs font-bold">${esc(z)} <button onclick="tempZ.splice(${i},1);drawSL()" class="text-rose-600">&times;</button></span>`).join('');
-      document.getElementById('sm').innerHTML = tempM.map((m,i)=>`<div class="px-3 py-1.5 rounded-xl bg-slate-50 border text-xs flex justify-between"><span>${esc(m.name)}</span><button onclick="tempM.splice(${i},1);drawSL()" class="text-rose-600 font-bold">Hapus</button></div>`).join('');
+      document.getElementById('sm').innerHTML = tempM.map((m,i)=>`<div class="px-3 py-1.5 rounded-xl bg-slate-50 border text-xs flex justify-between"><span>${esc(m.name)}</span><button onclick="tempM.splice(${i},1);drawSL()" class="text-rose-600 font-bold">×</button></div>`).join('');
     }
     async function saveSetupCloud() {
       pref.userName = document.getElementById('cfg-user').value.trim();
       pref.userPhone = document.getElementById('cfg-phone').value.trim();
       savePref();
       if (db) await db.from('bh_config').upsert({ id: 1, community_name: document.getElementById('cfg-name').value.trim(), community_address: document.getElementById('cfg-addr').value.trim(), zones: tempZ, meeting_points: tempM });
-      closeModal(); await syncFromCloud(); toast('Lokasi & profil tersimpan!');
+      closeModal(); await syncFromCloud(); toast(pref.lang === 'en' ? 'Saved!' : 'Tersimpan!');
     }
 
-    function toggleKioskMode(on) { document.getElementById('app-shell').classList.toggle('hidden', on); document.getElementById('kiosk-shell').classList.toggle('hidden', !on); document.getElementById('kiosk-title').textContent = (cloud.config.meeting_points||[])[0]?.name || cloud.config.community_name || 'Pos RT'; renderKioskLogs(); lucide.createIcons(); }
-    function openKioskModal(type) { openModal(`<form onsubmit="submitKioskCloud(event,'${type}')" class="p-6 space-y-3"><h3 class="text-lg font-extrabold">${type}</h3><input id="kc" required placeholder="Kode Pass (NL-xxxx)" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><input id="ki" required placeholder="Nama barang" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><input id="kp" required placeholder="Nama warga" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Simpan</button></form>`); }
-    async function submitKioskCloud(e, type) { e.preventDefault(); const d = new Date(); await db.from('bh_kiosk_logs').insert({ id: Date.now(), time_str: `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`, log_type: type, code: document.getElementById('kc').value.trim(), item: document.getElementById('ki').value.trim(), person: document.getElementById('kp').value.trim() }); closeModal(); await syncFromCloud(); toast('Tercatat!'); }
-    function renderKioskLogs() { document.getElementById('kiosk-log-list').innerHTML = cloud.kioskLogs.map(l=>`<div class="p-3 rounded-xl bg-slate-50 border flex justify-between text-xs"><div><strong class="text-emerald-700 mr-2">${l.log_type}</strong>${esc(l.item)} (${esc(l.code)})</div><span>${esc(l.person)} • ${l.time_str}</span></div>`).join('') || '<div class="text-xs text-slate-400 text-center py-4">Belum ada log.</div>'; }
+    function toggleKioskMode(on) { document.getElementById('app-shell').classList.toggle('hidden', on); document.getElementById('kiosk-shell').classList.toggle('hidden', !on); document.getElementById('kiosk-title').textContent = (cloud.config.meeting_points||[])[0]?.name || cloud.config.community_name || 'Drop-off Point'; renderKioskLogs(); lucide.createIcons(); }
+    function openKioskModal(type) { openModal(`<form onsubmit="submitKioskCloud(event,'${type}')" class="p-6 space-y-3"><h3 class="text-lg font-extrabold">${type}</h3><input id="kc" required placeholder="Pass Code (NL-xxxx)" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><input id="ki" required placeholder="Item" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><input id="kp" required placeholder="Neighbor Name" class="w-full px-3 py-2.5 rounded-xl bg-white border text-sm" /><button type="submit" class="w-full py-3 rounded-full bg-emerald-600 text-white font-bold text-sm">Save</button></form>`); }
+    async function submitKioskCloud(e, type) { e.preventDefault(); const d = new Date(); await db.from('bh_kiosk_logs').insert({ id: Date.now(), time_str: `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`, log_type: type, code: document.getElementById('kc').value.trim(), item: document.getElementById('ki').value.trim(), person: document.getElementById('kp').value.trim() }); closeModal(); await syncFromCloud(); toast('Logged!'); }
+    function renderKioskLogs() { document.getElementById('kiosk-log-list').innerHTML = cloud.kioskLogs.map(l=>`<div class="p-3 rounded-xl bg-slate-50 border flex justify-between text-xs"><div><strong class="text-emerald-700 mr-2">${l.log_type}</strong>${esc(l.item)} (${esc(l.code)})</div><span>${esc(l.person)} • ${l.time_str}</span></div>`).join('') || `<div class="text-xs text-slate-400 text-center py-4">-</div>`; }
 
-    function applyTheme(t) { pref.theme = t; savePref(); document.documentElement.setAttribute('data-theme', t); closeModal(); }
-    function openThemeModal() { openModal(`<div class="p-6 space-y-3"><h3 class="text-lg font-extrabold">Pilih Tema / Theme</h3>${[['liquid','Refined Liquid Glass'],['warm','Warm Neighborhood'],['bento','Clean Eco-Bento']].map(([id,n])=>`<button onclick="applyTheme('${id}')" class="w-full p-3 rounded-2xl border text-left font-bold text-sm ${pref.theme===id?'border-emerald-600 bg-emerald-50':'bg-white'}">${n}</button>`).join('')}</div>`); }
+    function applyTheme(th) { pref.theme = th; savePref(); document.documentElement.setAttribute('data-theme', th); closeModal(); }
+    function openThemeModal() { openModal(`<div class="p-6 space-y-3"><h3 class="text-lg font-extrabold">${t('themeBtn')}</h3>${[['liquid','Refined Liquid Glass'],['warm','Warm Neighborhood'],['bento','Clean Eco-Bento']].map(([id,n])=>`<button onclick="applyTheme('${id}')" class="w-full p-3 rounded-2xl border text-left font-bold text-sm ${pref.theme===id?'border-emerald-600 bg-emerald-50':'bg-white'}">${n}</button>`).join('')}</div>`); }
     function toggleElderlyMode() { pref.elderly = !pref.elderly; savePref(); document.documentElement.classList.toggle('elderly-mode', pref.elderly); }
 
     function switchTab(tab) {
@@ -1118,18 +1090,16 @@
       document.getElementById('impact-borrowed').textContent = shared;
       document.getElementById('impact-saved').textContent = saved;
       document.getElementById('badge-wanted').textContent = cloud.wanted.length;
-      document.getElementById('badge-activity').textContent = cloud.transactions.length;
+      document.getElementById('badge-activity').textContent = getMyTransactions().length;
 
       const uName = authUser?.user_metadata?.full_name || pref.userName;
       document.getElementById('nav-user-label').textContent = uName ? `${uName.split(' ')[0]} • Verified` : 'Verified Neighbor';
 
-      const zSel = document.getElementById('zone-filter');
-      const cur = zSel.value;
+      // Populate custom area datalist
       const zones = [...new Set([...(c.zones||[]), ...cloud.items.map(i=>i.zone).filter(Boolean)])];
-      zSel.innerHTML = `<option value="all">${pref.lang==='en'?'All Areas':'Semua Area'}</option>` + zones.map(z=>`<option value="${esc(z)}">${esc(z)}</option>`).join('');
-      if (zones.includes(cur)) zSel.value = cur;
+      document.getElementById('area-datalist').innerHTML = zones.map(z=>`<option value="${esc(z)}">`).join('');
 
-      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => `<button onclick="ui.cat='${cat}';refreshUI()" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${ui.cat===cat?'bg-slate-900 text-white':'surface-pill text-slate-700'}">${cat}</button>`).join('');
+      document.getElementById('category-pills').innerHTML = CATEGORIES.map(cat => `<button onclick="ui.cat='${cat}';refreshUI()" class="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${ui.cat===cat?'bg-slate-900 text-white':'surface-pill text-slate-700'}">${esc(catLabel(cat))}</button>`).join('');
 
       renderItems();
       if (ui.tab === 'wanted') renderWanted();
